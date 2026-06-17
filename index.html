@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merdz Spa &amp; Fitness Sky Apartments | Skopje</title>
+<meta name="description" content="Private apartment in Cevahir Sky City with complimentary Sky Wellness access through our guest collaboration, plus 10% off massage treatments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   DESIGN TOKENS
+============================================ */
+:root{
+  --cream:oklch(97% 0.014 80);
+  --cream-deep:oklch(94% 0.022 75);
+  --sand:oklch(89% 0.03 70);
+  --sand-deep:oklch(82% 0.04 65);
+  --ink:oklch(24% 0.02 55);
+  --ink-soft:oklch(42% 0.025 55);
+  --ink-faint:oklch(60% 0.02 55);
+  --sage:oklch(66% 0.055 150);
+  --sage-deep:oklch(50% 0.06 150);
+  --sage-pale:oklch(92% 0.025 150);
+  --mist:oklch(82% 0.035 215);
+  --gold:oklch(72% 0.09 75);
+  --gold-deep:oklch(56% 0.1 65);
+  --white:oklch(99% 0.005 80);
+
+  --success:#2E7D5B;
+  --error:#B3432D;
+
+  --text-xs:12px;
+  --text-sm:14px;
+  --text-base:16px;
+  --text-lg:18px;
+  --text-xl:20px;
+  --text-2xl:24px;
+  --text-3xl:30px;
+  --text-4xl:36px;
+  --text-5xl:48px;
+  --text-6xl:64px;
+
+  --space-xs:4px;
+  --space-sm:8px;
+  --space-md:16px;
+  --space-lg:24px;
+  --space-xl:40px;
+  --space-2xl:64px;
+  --space-3xl:96px;
+
+  --radius-sm:6px;
+  --radius-md:12px;
+  --radius-lg:24px;
+  --radius-pill:999px;
+
+  --shadow-sm:0 1px 3px oklch(24% 0.02 55 / 0.07), 0 1px 2px oklch(24% 0.02 55 / 0.05);
+  --shadow-md:0 12px 32px oklch(24% 0.02 55 / 0.10);
+  --shadow-lg:0 28px 70px oklch(24% 0.02 55 / 0.16);
+
+  --font-display:'Playfair Display', Georgia, serif;
+  --font-body:'Golos Text', system-ui, -apple-system, sans-serif;
+
+  --ease:cubic-bezier(.4,0,.2,1);
+  --dur:.25s;
+  --header-h:84px;
+}
+
+/* ============================================
+   RESET / BASE
+============================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:var(--text-base);
+  line-height:1.65;
+  color:var(--ink);
+  background:var(--cream);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+ul{margin:0;padding:0;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.15;margin:0;text-wrap:pretty;}
+p{margin:0;text-wrap:pretty;}
+.container{max-width:1240px;margin:0 auto;padding:0 var(--space-lg);}
+section{padding:var(--space-3xl) 0;}
+section[id]{scroll-margin-top:var(--header-h);}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+:focus-visible{outline:2px solid var(--sage-deep);outline-offset:3px;border-radius:var(--radius-sm);}
+
+.skip-link{
+  position:absolute;left:-9999px;top:0;
+  background:var(--ink);color:var(--white);
+  padding:var(--space-sm) var(--space-md);z-index:300;
+  border-radius:var(--radius-sm);
+}
+.skip-link:focus{left:var(--space-md);top:var(--space-md);}
+
+.visually-hidden{
+  position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+.icon{width:1em;height:1em;display:inline-block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:-0.125em;}
+.icon-fill{fill:currentColor;stroke:none;}
+
+/* ============================================
+   TYPOGRAPHY HELPERS
+============================================ */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:var(--space-sm);
+  font-size:var(--text-sm);font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sage-deep);margin:0 0 var(--space-md);
+}
+.eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--gold-deep);}
+.section-head{max-width:680px;margin:0 0 var(--space-2xl);}
+.section-head.center{margin-inline:auto;text-align:center;}
+.section-head h2{font-size:var(--text-4xl);}
+.section-head p{margin-top:var(--space-md);font-size:var(--text-lg);color:var(--ink-soft);}
+@media (min-width:760px){
+  .section-head h2{font-size:var(--text-5xl);}
+}
+
+/* ============================================
+   BUTTONS
+============================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--space-sm);
+  padding:14px 28px;border-radius:var(--radius-pill);
+  font-size:var(--text-base);font-weight:600;
+  border:1px solid transparent;white-space:nowrap;
+  transition:background var(--dur) var(--ease), color var(--dur) var(--ease),
+             border-color var(--dur) var(--ease), transform var(--dur) var(--ease),
+             box-shadow var(--dur) var(--ease);
+  min-height:44px;
+}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--ink);color:var(--white);}
+.btn-primary:hover{background:var(--sage-deep);box-shadow:var(--shadow-md);}
+.btn-gold{background:var(--gold-deep);color:var(--white);}
+.btn-gold:hover{background:var(--gold);box-shadow:var(--shadow-md);}
+.btn-outline{background:transparent;color:var(--ink);border-color:oklch(24% 0.02 55 / 0.25);}
+.btn-outline:hover{border-color:var(--ink);background:oklch(24% 0.02 55 / 0.04);}
+.btn-on-dark{background:var(--white);color:var(--ink);}
+.btn-on-dark:hover{background:var(--sand);}
+.btn-on-dark.btn-outline{background:transparent;color:var(--white);border-color:oklch(99% 0.005 80 / 0.55);}
+.btn-on-dark.btn-outline:hover{background:oklch(99% 0.005 80 / 0.12);border-color:var(--white);}
+.btn-sm{padding:10px 20px;font-size:var(--text-sm);min-height:38px;}
+.btn[disabled],.btn.is-placeholder-disabled{opacity:.55;cursor:not-allowed;}
+.btn .icon{font-size:1.1em;}
+
+/* ============================================
+   HEADER
+============================================ */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:var(--header-h);
+  display:flex;align-items:center;
+  background:oklch(97% 0.014 80 / 0.7);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid oklch(24% 0.02 55 / 0.06);
+  transition:background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), height var(--dur) var(--ease);
+}
+.site-header.is-scrolled{
+  height:68px;
+  background:oklch(97% 0.014 80 / 0.92);
+  box-shadow:var(--shadow-sm);
+}
+.site-header .container{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--space-lg);width:100%;
+}
+.logo{
+  font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700;
+  letter-spacing:.02em;color:var(--ink);display:flex;align-items:baseline;gap:6px;
+}
+.logo span{color:var(--sage-deep);font-style:italic;font-weight:500;}
+
+.nav-desktop{display:none;}
+.nav-desktop ul{display:flex;align-items:center;gap:var(--space-xl);}
+.nav-desktop a{
+  font-size:var(--text-sm);font-weight:600;letter-spacing:.02em;color:var(--ink-soft);
+  padding:var(--space-sm) 0;position:relative;transition:color var(--dur) var(--ease);
+}
+.nav-desktop a::after{
+  content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--gold-deep);
+  transition:width var(--dur) var(--ease);
+}
+.nav-desktop a:hover,.nav-desktop a.is-active{color:var(--ink);}
+.nav-desktop a:hover::after,.nav-desktop a.is-active::after{width:100%;}
+
+.header-actions{display:flex;align-items:center;gap:var(--space-md);}
+.site-header .nav-book{display:none;}
+@media (min-width:960px){.site-header .nav-book{display:inline-flex;}}
+
+.lang-switch{
+  display:flex;align-items:center;gap:2px;background:oklch(24% 0.02 55 / 0.05);
+  border-radius:var(--radius-pill);padding:3px;
+}
+.lang-switch button{
+  border:none;background:transparent;padding:6px 12px;border-radius:var(--radius-pill);
+  font-size:var(--text-sm);font-weight:700;color:var(--ink-faint);
+  transition:background var(--dur) var(--ease), color var(--dur) var(--ease);
+  min-height:32px;min-width:40px;
+}
+.lang-switch button.is-active{background:var(--white);color:var(--ink);box-shadow:var(--shadow-sm);}
+.lang-switch button:hover:not(.is-active){color:var(--ink);}
+
+.nav-toggle{
+  display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border:none;background:transparent;color:var(--ink);
+  border-radius:var(--radius-sm);
+}
+.nav-toggle .icon{width:24px;height:24px;}
+.nav-toggle .icon-close{display:none;}
+.nav-toggle[aria-expanded="true"] .icon-menu{display:none;}
+.nav-toggle[aria-expanded="true"] .icon-close{display:block;}
+
+@media (min-width:960px){
+  .nav-desktop{display:block;}
+  .nav-toggle{display:none;}
+}
+
+/* Mobile nav drawer */
+.nav-mobile{
+  position:fixed;inset:var(--header-h) 0 0 0;z-index:190;
+  background:var(--cream);
+  transform:translateY(-12px);opacity:0;visibility:hidden;
+  transition:transform var(--dur) var(--ease), opacity var(--dur) var(--ease), visibility var(--dur);
+  overflow-y:auto;
+}
+.nav-mobile.is-open{transform:translateY(0);opacity:1;visibility:visible;}
+.nav-mobile .container{padding-top:var(--space-2xl);padding-bottom:var(--space-2xl);}
+.nav-mobile ul{display:flex;flex-direction:column;gap:var(--space-lg);}
+.nav-mobile a{
+  font-family:var(--font-display);font-size:var(--text-3xl);font-weight:600;color:var(--ink);
+}
+.nav-mobile .header-actions{margin-top:var(--space-2xl);flex-wrap:wrap;}
+@media (min-width:960px){.nav-mobile{display:none;}}
+
+/* ============================================
+   HERO
+============================================ */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:flex-end;
+  overflow:hidden;color:var(--white);
+}
+.hero-media{position:absolute;inset:0;z-index:0;overflow:hidden;}
+.hero-media img{
+  width:100%;height:100%;object-fit:cover;
+  animation:hero-zoom 28s ease-in-out infinite alternate;
+}
+@keyframes hero-zoom{from{transform:scale(1);}to{transform:scale(1.08);}}
+.hero-media::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg, oklch(24% 0.03 60 / 0.20) 0%, oklch(24% 0.03 60 / 0.35) 55%, oklch(20% 0.03 60 / 0.78) 100%);
+}
+.hero-content{
+  position:relative;z-index:1;width:100%;
+  padding:calc(var(--header-h) + var(--space-2xl)) 0 var(--space-3xl);
+}
+.hero-content .eyebrow{color:oklch(95% 0.02 90);}
+.hero-content .eyebrow::before{background:var(--gold);}
+.hero-content h1{
+  font-size:var(--text-4xl);max-width:760px;
+  text-shadow:0 2px 24px oklch(20% 0.03 60 / 0.35);
+}
+.hero-content p.lead{
+  margin-top:var(--space-lg);font-size:var(--text-lg);max-width:520px;
+  color:oklch(97% 0.01 80);
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-md);margin-top:var(--space-2xl);}
+@media (min-width:640px){.hero-content h1{font-size:var(--text-6xl);}}
+@media (min-width:960px){.hero-content{padding-top:calc(var(--header-h) + var(--space-3xl));}}
+
+.scroll-cue{
+  position:absolute;left:50%;bottom:var(--space-lg);transform:translateX(-50%);
+  z-index:1;display:flex;flex-direction:column;align-items:center;gap:var(--space-sm);
+  color:oklch(97% 0.01 80);font-size:var(--text-xs);letter-spacing:.16em;text-transform:uppercase;
+  opacity:.85;animation:cue-bob 2.4s ease-in-out infinite;
+}
+@keyframes cue-bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
+.scroll-cue .icon{width:18px;height:18px;transform:rotate(180deg);}
+@media (max-width:639px){.scroll-cue{display:none;}}
+
+/* ============================================
+   REVEAL ANIMATION
+============================================ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease), transform .7s var(--ease);}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+
+/* ============================================
+   ABOUT
+============================================ */
+.about{background:var(--cream);}
+.about-grid{display:grid;gap:var(--space-2xl);align-items:start;}
+.about-copy p{font-size:var(--text-lg);color:var(--ink-soft);max-width:620px;}
+.about-copy p + p{margin-top:var(--space-md);}
+.feature-grid{display:grid;gap:var(--space-lg);margin-top:var(--space-2xl);grid-template-columns:1fr;}
+.feature-card{
+  background:var(--white);border:1px solid oklch(24% 0.02 55 / 0.07);
+  border-radius:var(--radius-md);padding:var(--space-lg);
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.feature-card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px);}
+.feature-card .icon-wrap{
+  width:48px;height:48px;border-radius:var(--radius-md);background:var(--sage-pale);
+  display:flex;align-items:center;justify-content:center;color:var(--sage-deep);margin-bottom:var(--space-md);
+}
+.feature-card .icon-wrap .icon{width:24px;height:24px;}
+.feature-card h3{font-size:var(--text-xl);margin-bottom:var(--space-sm);}
+.feature-card p{color:var(--ink-soft);font-size:var(--text-sm);}
+@media (min-width:760px){.feature-grid{grid-template-columns:repeat(3,1fr);}}
+@media (min-width:960px){.about-grid{grid-template-columns:1.1fr 1fr;}}
+
+/* ============================================
+   AMBIENT ANIMATION (floating light)
+============================================ */
+.ambient{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;}
+.ambient span{
+  position:absolute;bottom:-10%;border-radius:50%;
+  background:radial-gradient(circle, oklch(99% 0.01 90 / .55), transparent 72%);
+  filter:blur(1px);opacity:0;
+  animation:float-up 22s ease-in infinite;
+}
+@keyframes float-up{
+  0%{transform:translateY(0) scale(1);opacity:0;}
+  12%{opacity:.55;}
+  88%{opacity:.3;}
+  100%{transform:translateY(-115vh) scale(1.5);opacity:0;}
+}
+
+/* ============================================
+   SLIDER
+============================================ */
+.slider{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:var(--sand);box-shadow:var(--shadow-md);}
+.slider-track{display:flex;transition:transform .5s var(--ease);}
+.slider-slide{flex:0 0 100%;aspect-ratio:4/3;}
+.slider-slide img{width:100%;height:100%;object-fit:cover;}
+.slider-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;border-radius:50%;border:none;
+  background:oklch(99% 0.005 80 / .85);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-sm);
+  transition:background var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.slider-nav:hover{background:var(--white);transform:translateY(-50%) scale(1.07);}
+.slider-prev{left:var(--space-md);}
+.slider-next{right:var(--space-md);}
+.slider-dots{position:absolute;bottom:var(--space-md);left:0;right:0;display:flex;justify-content:center;gap:var(--space-sm);}
+.slider-dots button{
+  width:8px;height:8px;border-radius:50%;border:none;padding:0;
+  background:oklch(99% 0.005 80 / .5);
+  transition:background var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.slider-dots button.is-active{background:var(--white);transform:scale(1.35);}
+.slider-counter{
+  position:absolute;top:var(--space-md);right:var(--space-md);
+  background:oklch(24% 0.02 55 / .55);color:var(--white);
+  font-size:var(--text-xs);font-weight:600;padding:4px 12px;border-radius:var(--radius-pill);
+  letter-spacing:.04em;
+}
+
+/* ============================================
+   BEDROOMS
+============================================ */
+.bedrooms{background:var(--cream-deep);}
+.bedroom-card{display:grid;gap:var(--space-2xl);margin-bottom:var(--space-3xl);}
+.bedroom-card:last-child{margin-bottom:0;}
+.bedroom-info .bed-meta{
+  display:inline-flex;align-items:center;gap:var(--space-sm);
+  color:var(--sage-deep);font-weight:700;font-size:var(--text-sm);
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:var(--space-sm);
+}
+.bedroom-info h3{font-size:var(--text-3xl);margin-bottom:var(--space-md);}
+.bedroom-info > p{color:var(--ink-soft);font-size:var(--text-lg);margin-bottom:var(--space-lg);}
+.tag-list{display:flex;flex-wrap:wrap;gap:var(--space-sm);}
+.tag{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--white);border:1px solid oklch(24% 0.02 55 / .08);
+  padding:7px 14px;border-radius:var(--radius-pill);
+  font-size:var(--text-sm);color:var(--ink-soft);
+}
+.tag .icon{color:var(--sage-deep);width:16px;height:16px;}
+@media (min-width:880px){
+  .bedroom-card{grid-template-columns:1.05fr 1fr;align-items:center;}
+  .bedroom-card.is-reverse .bedroom-media{order:2;}
+}
+
+/* ============================================
+   SPA & WELLNESS
+============================================ */
+.spa{background:var(--cream);}
+.spa-grid{display:grid;gap:var(--space-lg);grid-template-columns:1fr;}
+.spa-card{
+  background:var(--white);border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.spa-card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px);}
+.spa-card .spa-media{position:relative;aspect-ratio:4/3;overflow:hidden;}
+.spa-card .spa-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease);}
+.spa-card:hover .spa-media img{transform:scale(1.05);}
+.spa-card .spa-media.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.spa-card .spa-body{padding:var(--space-lg);}
+.spa-card .spa-icon{
+  width:40px;height:40px;border-radius:var(--radius-md);
+  background:var(--sage-pale);color:var(--sage-deep);
+  display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-md);
+}
+.spa-card h3{font-size:var(--text-xl);margin-bottom:var(--space-sm);}
+.spa-card p{color:var(--ink-soft);font-size:var(--text-sm);}
+.spa-card .badge{
+  display:inline-flex;margin-top:var(--space-md);
+  background:var(--sage-pale);color:var(--sage-deep);
+  font-size:var(--text-xs);font-weight:700;letter-spacing:.04em;
+  padding:5px 12px;border-radius:var(--radius-pill);
+}
+
+/* Merdz x Sky Wellness collaboration */
+.spa-partnership{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:auto 1fr;gap:var(--space-lg);align-items:start;
+  margin:0 0 var(--space-2xl);padding:var(--space-xl);
+  border:1px solid oklch(50% 0.06 150 / .18);border-radius:var(--radius-lg);
+  background:
+    radial-gradient(circle at 92% 10%, oklch(72% 0.09 75 / .20), transparent 32%),
+    linear-gradient(135deg, var(--white), var(--sage-pale));
+  box-shadow:var(--shadow-md);
+}
+.spa-partnership::after{
+  content:'';position:absolute;right:-58px;bottom:-72px;width:190px;height:190px;
+  border:1px solid oklch(50% 0.06 150 / .15);border-radius:50%;pointer-events:none;
+}
+.spa-partnership-icon{
+  position:relative;z-index:1;width:56px;height:56px;border-radius:18px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:var(--white);box-shadow:var(--shadow-sm);
+}
+.spa-partnership-icon .icon{width:27px;height:27px;}
+.spa-partnership-copy{position:relative;z-index:1;}
+.spa-partnership-kicker{
+  display:block;margin-bottom:6px;color:var(--sage-deep);
+  font-size:var(--text-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+}
+.spa-partnership h3{font-size:var(--text-2xl);margin-bottom:var(--space-sm);}
+.spa-partnership p{max-width:760px;color:var(--ink-soft);}
+.spa-partnership-benefits{
+  position:relative;z-index:1;grid-column:1 / -1;
+  display:flex;flex-wrap:wrap;gap:var(--space-sm);list-style:none;
+}
+.spa-partnership-benefits li{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 13px;border-radius:var(--radius-pill);
+  background:oklch(99% 0.005 80 / .78);border:1px solid oklch(24% 0.02 55 / .08);
+  color:var(--ink);font-size:var(--text-sm);font-weight:600;
+}
+.spa-partnership-benefits .icon{width:15px;height:15px;color:var(--sage-deep);}
+.spa-partnership-link{position:relative;z-index:1;grid-column:1 / -1;justify-self:start;}
+@media (min-width:760px){
+  .spa-grid{grid-template-columns:repeat(2,1fr);}
+  .spa-partnership{grid-template-columns:auto 1fr auto;align-items:center;}
+  .spa-partnership-benefits{grid-column:2 / 4;}
+  .spa-partnership-link{grid-column:3;grid-row:1;justify-self:end;}
+}
+
+/* ============================================
+   GALLERY
+============================================ */
+.gallery{background:var(--cream-deep);}
+.gallery-filters{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-2xl);}
+.gallery-filters button{
+  border:1px solid oklch(24% 0.02 55 / .14);background:var(--white);color:var(--ink-soft);
+  padding:9px 18px;border-radius:var(--radius-pill);font-size:var(--text-sm);font-weight:600;
+  transition:background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  min-height:40px;
+}
+.gallery-filters button.is-active{background:var(--ink);color:var(--white);border-color:var(--ink);}
+.gallery-filters button:hover:not(.is-active){border-color:var(--ink);}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-sm);}
+.gallery-item{
+  position:relative;border-radius:var(--radius-md);overflow:hidden;
+  aspect-ratio:1/1;cursor:pointer;border:none;padding:0;background:none;
+}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease);display:block;}
+.gallery-item:hover img{transform:scale(1.07);}
+.gallery-item::after{content:'';position:absolute;inset:0;background:oklch(24% 0.02 55 / 0);transition:background var(--dur) var(--ease);}
+.gallery-item:hover::after{background:oklch(24% 0.02 55 / .12);}
+.gallery-item.is-hidden{display:none;}
+@media (min-width:640px){.gallery-grid{grid-template-columns:repeat(3,1fr);}}
+@media (min-width:960px){.gallery-grid{grid-template-columns:repeat(4,1fr);}}
+
+/* ============================================
+   LIGHTBOX
+============================================ */
+.lightbox{
+  position:fixed;inset:0;z-index:300;background:oklch(15% 0.02 55 / .92);
+  display:flex;align-items:center;justify-content:center;padding:var(--space-lg);
+  opacity:0;visibility:hidden;
+  transition:opacity var(--dur) var(--ease), visibility var(--dur);
+}
+.lightbox.is-open{opacity:1;visibility:visible;}
+.lightbox-figure{position:relative;max-width:min(92vw,1100px);max-height:88vh;}
+.lightbox-figure img{max-width:100%;max-height:78vh;border-radius:var(--radius-md);object-fit:contain;display:block;margin:0 auto;}
+.lightbox-caption{color:var(--white);text-align:center;margin-top:var(--space-md);font-size:var(--text-sm);opacity:.85;}
+.lightbox-close{
+  position:absolute;top:-52px;right:0;width:44px;height:44px;border:none;border-radius:50%;
+  background:oklch(99% 0.005 80 / .12);color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  transition:background var(--dur) var(--ease);
+}
+.lightbox-close:hover{background:oklch(99% 0.005 80 / .25);}
+.lightbox-nav{
+  position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border:none;border-radius:50%;
+  background:oklch(99% 0.005 80 / .12);color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  transition:background var(--dur) var(--ease);
+}
+.lightbox-nav:hover{background:oklch(99% 0.005 80 / .25);}
+.lightbox-prev{left:var(--space-md);}
+.lightbox-next{right:var(--space-md);}
+@media (max-width:639px){.lightbox-nav{width:40px;height:40px;}.lightbox-close{top:-48px;}}
+
+/* ============================================
+   LOCATION
+============================================ */
+.location{background:var(--cream);}
+.location-grid{display:grid;gap:var(--space-2xl);}
+.location-copy p{color:var(--ink-soft);font-size:var(--text-lg);margin-bottom:var(--space-lg);}
+.location-address{
+  display:flex;align-items:flex-start;gap:var(--space-md);
+  background:var(--white);border:1px solid oklch(24% 0.02 55 / .07);
+  border-radius:var(--radius-md);padding:var(--space-lg);margin-bottom:var(--space-lg);
+  box-shadow:var(--shadow-sm);
+}
+.location-address .icon{width:24px;height:24px;color:var(--sage-deep);flex-shrink:0;margin-top:2px;}
+.location-address strong{display:block;margin-bottom:2px;}
+.location-address span{color:var(--ink-soft);font-size:var(--text-sm);}
+.location-map{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);aspect-ratio:4/3;}
+.location-map iframe{width:100%;height:100%;border:0;display:block;}
+.location-exterior{margin-top:var(--space-2xl);display:grid;gap:var(--space-md);grid-template-columns:repeat(2,1fr);}
+.location-exterior button{border:none;padding:0;background:none;border-radius:var(--radius-md);overflow:hidden;cursor:pointer;aspect-ratio:4/3;}
+.location-exterior img{width:100%;height:100%;object-fit:cover;transition:transform var(--dur) var(--ease);}
+.location-exterior button:hover img{transform:scale(1.04);}
+@media (min-width:760px){.location-exterior{grid-template-columns:repeat(3,1fr);}}
+@media (min-width:960px){.location-grid{grid-template-columns:1fr 1fr;align-items:start;}}
+
+/* ============================================
+   TRANSPORT / PREVOZ
+============================================ */
+.transport{background:var(--cream-deep);position:relative;overflow:hidden;}
+
+/* --- Stage: animated route scene + car --- */
+.transport-stage{
+  position:relative;width:100%;
+  aspect-ratio:120/38;
+  border-radius:var(--radius-lg);overflow:hidden;
+  background:linear-gradient(180deg, oklch(93% 0.028 220) 0%, oklch(95% 0.02 120) 48%, var(--cream) 100%);
+  box-shadow:var(--shadow-md);
+  border:1px solid oklch(24% 0.02 55 / 0.06);
+  margin-bottom:var(--space-2xl);
+}
+.ts-svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+
+/* Parallax layers (driven by --mx / --my set in JS) */
+.ts-far{transform:translate(calc(var(--mx,0)*4px), calc(var(--my,0)*2px));transition:transform .5s var(--ease);}
+.ts-mid{transform:translate(calc(var(--mx,0)*9px), calc(var(--my,0)*4px));transition:transform .45s var(--ease);}
+.ts-car-parallax{
+  opacity:0;
+  transform:translate(calc(var(--enter,-30px) + var(--mx,0)*15px), calc(var(--my,0)*6px));
+  transition:opacity .8s var(--ease), transform .4s var(--ease);
+}
+.transport-stage.is-inview .ts-car-parallax{opacity:1;--enter:0px;}
+.ts-route-grp{opacity:0;transition:opacity .9s var(--ease) .25s;}
+.transport-stage.is-inview .ts-route-grp{opacity:1;}
+
+/* Idle motion (each on its own layer to avoid transform clashes) */
+.ts-car-bob{animation:ts-bob 6s var(--ease) infinite;transform-box:fill-box;transform-origin:center;}
+@keyframes ts-bob{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-3px) rotate(-.4deg);}}
+.ts-routeline{animation:ts-route 5.5s linear infinite;}
+@keyframes ts-route{to{stroke-dashoffset:-155;}}
+.ts-roadline{animation:ts-road 1.6s linear infinite;}
+@keyframes ts-road{to{stroke-dashoffset:-112;}}
+.ts-headlight{animation:ts-glow 3.4s ease-in-out infinite;}
+@keyframes ts-glow{0%,100%{opacity:.45;}50%{opacity:1;}}
+.ts-beacon{animation:ts-glow 2.2s ease-in-out infinite;}
+.ts-pin{animation:ts-pinbob 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom;}
+@keyframes ts-pinbob{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+
+/* --- Layout: copy + form --- */
+.transport-grid{display:grid;gap:var(--space-2xl);align-items:start;}
+@media (min-width:960px){.transport-grid{grid-template-columns:1.02fr .98fr;}}
+
+.transport-copy .lead-intro{font-size:var(--text-lg);color:var(--ink-soft);max-width:560px;}
+.t-trust{display:flex;flex-direction:column;gap:var(--space-md);margin-top:var(--space-xl);list-style:none;}
+.t-trust li{display:flex;gap:var(--space-md);align-items:flex-start;}
+.t-trust .t-ic{
+  flex-shrink:0;width:44px;height:44px;border-radius:var(--radius-md);
+  background:var(--sage-pale);color:var(--sage-deep);
+  display:flex;align-items:center;justify-content:center;
+}
+.t-trust .t-ic .icon{width:22px;height:22px;}
+.t-trust strong{display:block;font-family:var(--font-display);font-weight:600;font-size:var(--text-lg);color:var(--ink);}
+.t-trust div span{display:block;color:var(--ink-soft);font-size:var(--text-sm);margin-top:2px;}
+
+/* --- Form card --- */
+.transport-form{
+  background:var(--white);border:1px solid oklch(24% 0.02 55 / 0.07);
+  border-radius:var(--radius-lg);padding:var(--space-xl);box-shadow:var(--shadow-md);
+}
+.transport-form h3{font-size:var(--text-2xl);margin-bottom:var(--space-xs);}
+.transport-form .form-sub{color:var(--ink-soft);font-size:var(--text-sm);margin-bottom:var(--space-lg);}
+.transport-form fieldset{border:0;padding:0;margin:0;min-width:0;}
+.t-field{margin-bottom:var(--space-lg);}
+.t-field label,.t-field legend{
+  display:block;font-weight:600;font-size:var(--text-sm);color:var(--ink);
+  margin-bottom:var(--space-sm);padding:0;
+}
+.t-field .req{color:var(--gold-deep);margin-left:1px;}
+.t-input{
+  width:100%;font-family:inherit;font-size:var(--text-base);color:var(--ink);
+  background:var(--cream);border:1px solid oklch(24% 0.02 55 / 0.16);
+  border-radius:var(--radius-md);padding:13px 15px;min-height:48px;
+  transition:border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.t-input::placeholder{color:var(--ink-faint);}
+.t-input:hover{border-color:oklch(24% 0.02 55 / 0.3);}
+.t-input:focus-visible{outline:none;border-color:var(--sage-deep);background:var(--white);box-shadow:0 0 0 3px var(--sage-pale);}
+.t-input[aria-invalid="true"]{border-color:var(--error);box-shadow:0 0 0 3px oklch(58% 0.16 25 / 0.14);}
+.t-help{display:block;font-size:var(--text-xs);color:var(--ink-faint);margin-top:6px;}
+.t-error{display:none;font-size:var(--text-xs);color:var(--error);margin-top:6px;font-weight:600;}
+.t-error.is-shown{display:block;}
+
+/* Segmented direction control */
+.t-seg{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm);}
+.t-seg label{
+  display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
+  margin:0;padding:12px 14px;min-height:48px;cursor:pointer;
+  border:1px solid oklch(24% 0.02 55 / 0.16);border-radius:var(--radius-md);
+  background:var(--cream);color:var(--ink-soft);font-weight:600;font-size:var(--text-sm);
+  transition:border-color var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.t-seg input{position:absolute;width:1px;height:1px;opacity:0;margin:0;}
+.t-seg label:hover{border-color:var(--ink);}
+.t-seg input:checked + label{background:var(--ink);border-color:var(--ink);color:var(--white);box-shadow:var(--shadow-sm);}
+.t-seg input:focus-visible + label{outline:2px solid var(--sage-deep);outline-offset:2px;}
+.t-seg .icon{width:16px;height:16px;flex-shrink:0;}
+
+.transport-form .btn{width:100%;margin-top:var(--space-xs);}
+.t-note{
+  display:flex;gap:8px;align-items:flex-start;justify-content:center;text-align:left;
+  margin-top:var(--space-md);font-size:var(--text-xs);color:var(--ink-faint);
+}
+.t-note .icon{width:15px;height:15px;color:var(--sage-deep);flex-shrink:0;margin-top:2px;}
+
+/* Submit loading spinner */
+.t-submit-spin{
+  width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;
+  border-radius:50%;display:none;animation:t-spin .7s linear infinite;
+}
+@keyframes t-spin{to{transform:rotate(360deg);}}
+#transportSubmit.is-loading{cursor:progress;}
+#transportSubmit.is-loading .t-submit-spin{display:inline-block;}
+#transportSubmit.is-loading .icon{display:none;}
+
+/* On-site success panel */
+.t-success{text-align:center;padding:var(--space-sm) 0;}
+.t-success-ic{
+  width:56px;height:56px;border-radius:50%;background:var(--sage-pale);color:var(--sage-deep);
+  display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-md);
+}
+.t-success-ic .icon{width:28px;height:28px;}
+.t-success h3{font-size:var(--text-2xl);margin-bottom:var(--space-xs);}
+.t-success > p{color:var(--ink-soft);font-size:var(--text-sm);margin-bottom:var(--space-md);}
+.t-success-fallback{font-size:var(--text-xs);color:var(--ink-faint);}
+.t-success-fallback a{color:var(--sage-deep);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+.t-success-fallback a:hover{color:var(--sage-deep);text-decoration-thickness:2px;}
+.t-success .btn{width:100%;}
+
+@media (min-width:760px){
+  .transport-form{padding:var(--space-2xl);}
+}
+
+/* ============================================
+   BOOKING CTA
+============================================ */
+.booking{background:var(--ink);color:var(--white);text-align:center;position:relative;overflow:hidden;}
+.booking::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%, oklch(50% 0.06 150 / .35), transparent 60%);
+}
+.booking .container{position:relative;}
+.booking .eyebrow{color:var(--gold);justify-content:center;}
+.booking .eyebrow::before{background:var(--gold);}
+.booking h2{font-size:var(--text-4xl);max-width:680px;margin:0 auto;}
+.booking p.lead{margin:var(--space-md) auto 0;max-width:560px;color:oklch(92% 0.01 80);font-size:var(--text-lg);}
+.booking-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-md);margin-top:var(--space-2xl);}
+@media (min-width:760px){.booking h2{font-size:var(--text-5xl);}}
+
+/* ============================================
+   CONTACT
+============================================ */
+.contact{background:var(--cream-deep);}
+.contact-grid{display:grid;gap:var(--space-lg);}
+.contact-card{
+  background:var(--white);border:1px solid oklch(24% 0.02 55 / .07);
+  border-radius:var(--radius-md);padding:var(--space-lg);box-shadow:var(--shadow-sm);text-align:center;
+  transition:box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.contact-card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px);}
+.contact-card .icon-wrap{
+  width:48px;height:48px;border-radius:50%;background:var(--sage-pale);color:var(--sage-deep);
+  display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-md);
+}
+.contact-card h3{font-size:var(--text-lg);margin-bottom:var(--space-xs);}
+.contact-card p{color:var(--ink-soft);font-size:var(--text-sm);margin-bottom:var(--space-md);}
+@media (min-width:640px){.contact-grid{grid-template-columns:repeat(2,1fr);}}
+@media (min-width:1100px){.contact-grid{grid-template-columns:repeat(4,1fr);}}
+
+/* ============================================
+   FOOTER
+============================================ */
+.site-footer{background:var(--ink);color:oklch(92% 0.01 80);padding:var(--space-3xl) 0 var(--space-lg);}
+.footer-grid{display:grid;gap:var(--space-2xl);}
+.footer-brand .logo{color:var(--white);}
+.footer-brand .logo span{color:var(--mist);}
+.footer-brand p{margin-top:var(--space-md);color:oklch(80% 0.01 80);max-width:320px;font-size:var(--text-sm);}
+.footer-social{display:flex;gap:var(--space-sm);margin-top:var(--space-lg);}
+.footer-social a{
+  width:40px;height:40px;border-radius:50%;border:1px solid oklch(99% 0.005 80 / .2);
+  display:flex;align-items:center;justify-content:center;
+  transition:background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.footer-social a:hover{background:oklch(99% 0.005 80 / .1);border-color:oklch(99% 0.005 80 / .4);}
+.footer-col h4{
+  font-family:var(--font-body);font-size:var(--text-sm);font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--white);margin-bottom:var(--space-md);
+}
+.footer-col ul{display:flex;flex-direction:column;gap:var(--space-sm);}
+.footer-col a{color:oklch(80% 0.01 80);font-size:var(--text-sm);transition:color var(--dur) var(--ease);}
+.footer-col a:hover{color:var(--white);}
+.footer-bottom{
+  border-top:1px solid oklch(99% 0.005 80 / .1);margin-top:var(--space-2xl);padding-top:var(--space-lg);
+  display:flex;flex-wrap:wrap;gap:var(--space-md);justify-content:space-between;
+  font-size:var(--text-xs);color:oklch(72% 0.01 80);
+}
+@media (min-width:760px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr 1fr;}}
+
+/* ============================================
+   STICKY MOBILE CTA / BACK TO TOP / TOAST
+============================================ */
+.sticky-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:150;
+  background:oklch(97% 0.014 80 / .95);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-top:1px solid oklch(24% 0.02 55 / .08);
+  padding:var(--space-sm) var(--space-md);display:flex;gap:var(--space-sm);
+  box-shadow:0 -8px 24px oklch(24% 0.02 55 / .06);
+}
+.sticky-cta .btn{flex:1;}
+@media (min-width:960px){.sticky-cta{display:none;}}
+
+.back-to-top{
+  position:fixed;right:var(--space-lg);bottom:calc(var(--space-lg) + 64px);z-index:150;
+  width:46px;height:46px;border-radius:50%;border:1px solid oklch(24% 0.02 55 / .1);
+  background:var(--white);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);
+  opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility var(--dur), background var(--dur) var(--ease);
+}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0);}
+.back-to-top:hover{background:var(--sand);}
+@media (min-width:960px){.back-to-top{bottom:var(--space-lg);}}
+
+.toast{
+  position:fixed;left:50%;bottom:90px;transform:translate(-50%,16px);
+  background:var(--ink);color:var(--white);padding:14px 22px;border-radius:var(--radius-pill);
+  font-size:var(--text-sm);box-shadow:var(--shadow-lg);z-index:250;
+  opacity:0;visibility:hidden;max-width:90vw;text-align:center;
+  transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility var(--dur);
+}
+.toast.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0);}
+@media (min-width:960px){.toast{bottom:32px;}}
+
+.footer-bottom-link{
+  background:none;border:none;color:inherit;font-size:var(--text-xs);
+  padding:0;text-decoration:underline;text-decoration-color:oklch(99% 0.005 80 / .3);
+  transition:color var(--dur) var(--ease);
+}
+.footer-bottom-link:hover{color:var(--white);}
+</style>
+<link rel="stylesheet" href="assets/booking.css">
+</head>
+<body>
+<a href="#main" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+<!-- ============================================
+     ICON SPRITE
+============================================ -->
+<svg aria-hidden="true" style="display:none">
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="20" y1="12" x2="4" y2="12"/><polyline points="11 5 4 12 11 19"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="4"/><polyline points="5 11 12 4 19 11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-pool" viewBox="0 0 24 24"><path d="M2 18c1.5-1.3 3-1.3 4.5 0s3 1.3 4.5 0 3-1.3 4.5 0 3 1.3 4.5 0"/><path d="M2 13c1.5-1.3 3-1.3 4.5 0s3 1.3 4.5 0 3-1.3 4.5 0 3 1.3 4.5 0"/><path d="M7 4l10 6-10 6z"/></symbol>
+  <symbol id="i-steam" viewBox="0 0 24 24"><path d="M6 21c1-2-1-3 0-5"/><path d="M12 21c1-2-1-3 0-5"/><path d="M18 21c1-2-1-3 0-5"/><path d="M5 9c0-3 2-5 2-5s-1 2 1 3 2 3 1 4-3 1-4-2z"/><path d="M14 8c0-3 2-6 2-6s-1 2 1 3 2 4 1 5-3 1-4-2z"/></symbol>
+  <symbol id="i-fitness" viewBox="0 0 24 24"><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6 6v12"/><path d="M18 6v12"/><line x1="6" y1="12" x2="18" y2="12"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 21c0-9 6-15 15-15-1 9-6 15-15 15z"/><path d="M5 21c2-4 6-8 11-11"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7"/><path d="M3 18h18"/><path d="M3 13h18"/><circle cx="7" cy="9" r="1.4"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3" y1="7" x2="21" y2="17"/><line x1="21" y1="7" x2="3" y2="17"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1.5"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 4l4 2 4-2 4 4-3 3v9H7v-9L4 8z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3l2 5-2 1.5a10 10 0 0 0 5.5 5.5L15 14l5 2v3a2 2 0 0 1-2 2C10.5 21 3 13.5 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20 4.5A9.5 9.5 0 0 0 4.4 16.2L3 21l4.9-1.3A9.5 9.5 0 1 0 20 4.5z"/><path d="M8.5 8.8c.3-1 1.2-1 1.6-.6l.7 1c.3.4.3.9 0 1.3l-.5.6c-.2.3-.2.6 0 .9.6 1.2 1.6 2.2 2.8 2.8.3.2.6.2.9 0l.6-.5c.4-.3.9-.3 1.3 0l1 .7c.4.4.4 1.3-.6 1.6-1 .3-2.5.3-4.7-1.1-2.2-1.4-3.5-3.3-4.1-5.4-.2-.7 0-1.4.5-1.9z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
+  <symbol id="i-crib" viewBox="0 0 24 24"><path d="M3 10h18"/><path d="M5 10v9"/><path d="M19 10v9"/><path d="M3 19h18"/><path d="M6 10a3 3 0 0 1 6 0 3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><path d="M4 7h16"/><path d="M6 7l-3 6a3 3 0 0 0 6 0z"/><path d="M18 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 3-3 5-3 9a3 3 0 0 0 6 0c1 1 1.5 2.5 1.5 4a4.5 4.5 0 0 1-9 0c0-5 4.5-8 4.5-13z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13.5A8.5 8.5 0 1 1 10.5 3 7 7 0 0 0 21 13.5z"/></symbol>
+  <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M12 3a1.6 1.6 0 1 1 1.6 1.6c0 .9-.7 1.4-1.6 1.9"/><path d="M12 6.5 3 12.5h18z"/><line x1="8" y1="16" x2="16" y2="16"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 12.5l1.8-5A2.4 2.4 0 0 1 7.1 5.8h9.8a2.4 2.4 0 0 1 2.3 1.7l1.8 5"/><path d="M2.5 12.5h19v4a1 1 0 0 1-1 1h-1.4a1 1 0 0 1-1-1v-.6H6.9v.6a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1z"/><circle cx="7.2" cy="14.6" r="1.3"/><circle cx="16.8" cy="14.6" r="1.3"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2.5-7.5z"/></symbol>
+</svg>
+
+<!-- ============================================
+     HEADER
+============================================ -->
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <a href="#home" class="logo">Merdz<span>Spa</span></a>
+    <nav class="nav-desktop" aria-label="Primary">
+      <ul>
+        <li><a href="#home" data-i18n="nav_home">Home</a></li>
+        <li><a href="#about" data-i18n="nav_about">About</a></li>
+        <li><a href="#bedrooms" data-i18n="nav_bedrooms">Bedrooms</a></li>
+        <li><a href="#spa" data-i18n="nav_spa">Spa &amp; Wellness</a></li>
+        <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+        <li><a href="#location" data-i18n="nav_location">Location</a></li>
+        <li><a href="#transport" data-i18n="nav_transport">Transport</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" data-i18n-aria="lang_switch_label" aria-label="Language switch">
+        <button type="button" data-lang="en" class="is-active">EN</button>
+        <button type="button" data-lang="mk">MK</button>
+      </div>
+      <a href="#booking" class="btn btn-gold btn-sm nav-book" data-i18n="nav_book">Book Now</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMobile" data-i18n-aria="nav_toggle_label" aria-label="Open menu">
+        <svg class="icon icon-menu"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<nav class="nav-mobile" id="navMobile" aria-label="Mobile">
+  <div class="container">
+    <ul>
+      <li><a href="#home" data-i18n="nav_home">Home</a></li>
+      <li><a href="#about" data-i18n="nav_about">About</a></li>
+      <li><a href="#bedrooms" data-i18n="nav_bedrooms">Bedrooms</a></li>
+      <li><a href="#spa" data-i18n="nav_spa">Spa &amp; Wellness</a></li>
+      <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+      <li><a href="#location" data-i18n="nav_location">Location</a></li>
+      <li><a href="#transport" data-i18n="nav_transport">Transport</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+    <div class="header-actions">
+      <a href="#booking" class="btn btn-gold" data-i18n="nav_book">Book Now</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ============================================
+     HERO
+============================================ -->
+<section class="hero" id="home">
+  <div class="hero-media">
+    <img src="assets/images/pool/01.jpg" data-i18n-alt="hero_img_alt" alt="Sky Wellness swimming pool with panoramic views over Skopje">
+  </div>
+  <div class="ambient" aria-hidden="true">
+    <span style="left:8%;width:70px;height:70px;animation-duration:24s;animation-delay:0s;"></span>
+    <span style="left:22%;width:40px;height:40px;animation-duration:19s;animation-delay:5s;"></span>
+    <span style="left:38%;width:90px;height:90px;animation-duration:28s;animation-delay:10s;"></span>
+    <span style="left:55%;width:55px;height:55px;animation-duration:21s;animation-delay:2s;"></span>
+    <span style="left:70%;width:110px;height:110px;animation-duration:30s;animation-delay:14s;"></span>
+    <span style="left:85%;width:50px;height:50px;animation-duration:23s;animation-delay:7s;"></span>
+  </div>
+  <div class="hero-content">
+    <div class="container">
+      <p class="eyebrow" data-i18n="hero_eyebrow">Merdz Spa &amp; Fitness Sky Apartments</p>
+      <h1 data-i18n="hero_title">A private Sky City stay with complimentary Sky Wellness access</h1>
+      <p class="lead" data-i18n="hero_lead">Through our collaboration with Sky Wellness, every stay includes complimentary access to the pool, sauna, steam room and fitness center &mdash; plus an exclusive 10% guest discount on massages, all within the same complex.</p>
+      <div class="hero-actions">
+        <a href="#" id="heroAirbnb" class="btn btn-on-dark" target="_blank" rel="noopener">
+          <span data-i18n="cta_airbnb">Book on Airbnb</span>
+          <svg class="icon"><use href="#i-external"/></svg>
+        </a>
+        <a href="#" id="heroBooking" class="btn btn-on-dark btn-outline is-placeholder" target="_blank" rel="noopener">
+          <span data-i18n="cta_booking">Book on Booking.com</span>
+          <svg class="icon"><use href="#i-external"/></svg>
+        </a>
+        <a href="#gallery" class="btn btn-on-dark btn-outline">
+          <span data-i18n="cta_gallery">View Gallery</span>
+          <svg class="icon"><use href="#i-arrow-right"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">
+    <span data-i18n="scroll_cue">Scroll</span>
+    <svg class="icon"><use href="#i-arrow-up"/></svg>
+  </div>
+</section>
+
+<!-- ============================================
+     ABOUT
+============================================ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p class="eyebrow" data-i18n="about_eyebrow">About the Apartment</p>
+        <h2 data-i18n="about_title">Your private retreat, elevated by Sky Wellness</h2>
+        <p data-i18n="about_p1">Merdz Spa &amp; Fitness Sky Apartments is a private, self-contained apartment in Cevahir Sky City &mdash; one of Skopje&rsquo;s most sought-after addresses. To make every stay more complete, our collaboration with Sky Wellness gives guests complimentary access to its pool, sauna, steam room and fitness center, all just steps from the apartment within the same complex.</p>
+        <p data-i18n="about_p2">Every detail is designed around rest. Soft linens, warm lighting and calm, uncluttered rooms create a space where you can slow down &mdash; whether you&rsquo;re here for a weekend escape, a longer stay, or simply a place to unwind after exploring the city.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-leaf"/></svg></div>
+          <h3 data-i18n="about_f1_title">Calm &amp; Privacy</h3>
+          <p data-i18n="about_f1_desc">The entire apartment is private &mdash; no shared spaces, no shared schedules. Just a quiet place to recharge.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-pool"/></svg></div>
+          <h3 data-i18n="about_f2_title">Sky Wellness Guest Privileges</h3>
+          <p data-i18n="about_f2_desc">Complimentary wellness access and 10% off massages, offered to every guest through our collaboration with Sky Wellness.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-pin"/></svg></div>
+          <h3 data-i18n="about_f3_title">Premium Location</h3>
+          <p data-i18n="about_f3_desc">Set within Cevahir Sky City, close to the centre of Skopje, with secure parking on site.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     BEDROOMS
+============================================ -->
+<section class="bedrooms" id="bedrooms">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="bedrooms_eyebrow">Bedrooms</p>
+      <h2 data-i18n="bedrooms_title">Two private bedrooms, made for rest</h2>
+      <p data-i18n="bedrooms_lead">Each bedroom is designed for a good night&rsquo;s sleep, with quality linens, room-darkening shades and climate control throughout the apartment.</p>
+    </div>
+
+    <!-- Bedroom 1 -->
+    <div class="bedroom-card reveal">
+      <div class="bedroom-media">
+        <div class="slider" data-slider data-lightbox-group="bedroom1">
+          <div class="slider-track">
+            <div class="slider-slide"><img src="assets/images/bedroom1/01.jpg" data-i18n-alt="bedroom1_img1_alt" alt="Bedroom 1 with two single beds and warm bedding"></div>
+            <div class="slider-slide"><img src="assets/images/bedroom1/02.jpg" data-i18n-alt="bedroom1_img2_alt" alt="Bedroom 1 with room-darkening shades and wardrobe storage"></div>
+            <div class="slider-slide"><img src="assets/images/bedroom1/03.jpg" data-i18n-alt="bedroom1_img3_alt" alt="Bedroom 1 seating area with television"></div>
+            <div class="slider-slide"><img src="assets/images/bedroom1/04.jpg" data-i18n-alt="bedroom1_img4_alt" alt="Close view of Bedroom 1 bedding and decor"></div>
+          </div>
+          <button type="button" class="slider-nav slider-prev" data-i18n-aria="slider_prev" aria-label="Previous photo"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
+          <button type="button" class="slider-nav slider-next" data-i18n-aria="slider_next" aria-label="Next photo"><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+          <div class="slider-dots"></div>
+          <div class="slider-counter"><span class="current">1</span> / <span class="total">4</span></div>
+        </div>
+      </div>
+      <div class="bedroom-info">
+        <p class="bed-meta"><svg class="icon"><use href="#i-bed"/></svg><span data-i18n="bedroom1_meta">Two Single Beds</span></p>
+        <h3 data-i18n="bedroom1_name">Bedroom 1</h3>
+        <p data-i18n="bedroom1_desc">Bedroom 1 offers two comfortable single beds &mdash; perfect for friends, siblings or solo travellers who&rsquo;d like their own space. Room-darkening shades keep things calm for a proper night&rsquo;s sleep, while air conditioning, heating and a TV add everyday comfort.</p>
+        <ul class="tag-list">
+          <li class="tag"><svg class="icon"><use href="#i-snow"/></svg><span data-i18n="tag_ac">Air conditioning</span></li>
+          <li class="tag"><svg class="icon"><use href="#i-bed"/></svg><span data-i18n="tag_linens">Bed linens</span></li>
+          <li class="tag"><svg class="icon"><use href="#i-shirt"/></svg><span data-i18n="tag_storage">Clothing storage</span></li>
+          <li class="tag"><svg class="icon"><use href="#i-flame"/></svg><span data-i18n="tag_heating">Heating</span></li>
+          <li class="tag"><svg class="icon"><use href="#i-tv"/></svg><span data-i18n="tag_tv">TV</span></li>
+          <li class="tag"><svg class="icon"><use href="#i-moon"/></svg><span data-i18n="tag_shades">Room-darkening shades</span></li>
+          <li class="tag"><svg class="icon"><use href="#i-hanger"/></svg><span data-i18n="tag_hangers">Hangers</span></li>
+          <li class="tag"><svg class="icon"><use href="#i-bed"/></svg><span data-i18n="tag_pillows">Extra pillows &amp; blankets</span></li>
+          <li class="tag"><svg class="icon"><use href="#i-crib"/></svg><span data-i18n="tag_crib">Crib</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bedroom 2 -->
+    <div class="bedroom-card is-reverse reveal">
+      <div class="bedroom-media">
+        <div class="slider" data-slider data-lightbox-group="bedroom2">
+          <div class="slider-track">
+            <div class="slider-slide"><img src="assets/images/bedroom2/01.jpg" data-i18n-alt="bedroom2_img1_alt" alt="Bedroom 2 with king-size bed and soft lighting"></div>
+            <div class="slider-slide"><img src="assets/images/bedroom2/02.jpg" data-i18n-alt="bedroom2_img2_alt" alt="Bedroom 2 wardrobe and storage area"></div>
+            <div class="slider-slide"><img src="assets/images/bedroom2/03.jpg" data-i18n-alt="bedroom2_img3_alt" alt="Bedroom 2 view towards the window"></div>
+            <div class="slider-slide"><img src="assets/images/bedroom2/04.jpg" data-i18n-alt="bedroom2_img4_alt" alt="Bedroom 2 bedside detail with lamp"></div>
+            <div class="slider-slide"><img src="assets/images/bedroom2/05.jpg" data-i18n-alt="bedroom2_img5_alt" alt="Bedroom 2 seating corner"></div>
+            <div class="slider-slide"><img src="assets/images/bedroom2/06.jpg" data-i18n-alt="bedroom2_img6_alt" alt="Bedroom 2 in the evening with warm lighting"></div>
+          </div>
+          <button type="button" class="slider-nav slider-prev" data-i18n-aria="slider_prev" aria-label="Previous photo"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
+          <button type="button" class="slider-nav slider-next" data-i18n-aria="slider_next" aria-label="Next photo"><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+          <div class="slider-dots"></div>
+          <div class="slider-counter"><span class="current">1</span> / <span class="total">6</span></div>
+        </div>
+      </div>
+      <div class="bedroom-info">
+        <p class="bed-meta"><svg class="icon"><use href="#i-bed"/></svg><span data-i18n="bedroom2_meta">King Bed</span></p>
+        <h3 data-i18n="bedroom2_name">Bedroom 2</h3>
+        <p data-i18n="bedroom2_desc">Bedroom 2 is the apartment&rsquo;s main suite, built around a generous king-size bed. Air conditioning keeps the room comfortable in every season, and built-in wardrobe storage makes it easy to settle in for longer stays.</p>
+        <ul class="tag-list">
+          <li class="tag"><svg class="icon"><use href="#i-bed"/></svg><span data-i18n="tag_linens">Bed linens</span></li>
+          <li class="tag"><svg class="icon"><use href="#i-shirt"/></svg><span data-i18n="tag_storage">Clothing storage</span></li>
+          <li class="tag"><svg class="icon"><use href="#i-snow"/></svg><span data-i18n="tag_ac">Air conditioning</span></li>
+          <li class="tag"><svg class="icon"><use href="#i-crib"/></svg><span data-i18n="tag_crib">Crib</span></li>
+          <li class="tag"><svg class="icon"><use href="#i-bed"/></svg><span data-i18n="tag_pillows">Extra pillows &amp; blankets</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SPA & WELLNESS
+============================================ -->
+<section class="spa" id="spa">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow" data-i18n="spa_eyebrow">Merdz &times; Sky Wellness</p>
+      <h2 data-i18n="spa_title">A complete wellness experience, included with your stay</h2>
+      <p data-i18n="spa_lead">Our collaboration with Sky Wellness adds more to every booking: complimentary access to premium pool, spa and fitness facilities, plus 10% off massages &mdash; just steps from your apartment.</p>
+    </div>
+
+    <div class="spa-partnership reveal">
+      <div class="spa-partnership-icon" aria-hidden="true"><svg class="icon"><use href="#i-leaf"/></svg></div>
+      <div class="spa-partnership-copy">
+        <span class="spa-partnership-kicker" data-i18n="spa_access_kicker">Guest benefit through our collaboration</span>
+        <h3 data-i18n="spa_access_title">Your private stay, complemented by Sky Wellness</h3>
+        <p data-i18n="spa_access_desc">As a Merdz guest, your private apartment stay comes with complimentary access to Sky Wellness, the fitness &amp; health club within Cevahir Sky City. Enjoy the pool, sauna, steam room and fitness center at no additional cost, together with an exclusive 10% guest discount on massage treatments.</p>
+      </div>
+      <a class="btn btn-outline btn-sm spa-partnership-link" href="https://skywellness.com.mk/" target="_blank" rel="noopener">
+        <span data-i18n="spa_access_link">Meet our wellness partner</span>
+        <svg class="icon"><use href="#i-external"/></svg>
+      </a>
+      <ul class="spa-partnership-benefits" aria-label="Included Sky Wellness guest benefits" data-i18n-aria="spa_benefits_label">
+        <li><svg class="icon"><use href="#i-pool"/></svg><span data-i18n="spa_benefit_pool">Pool access included</span></li>
+        <li><svg class="icon"><use href="#i-steam"/></svg><span data-i18n="spa_benefit_spa">Sauna &amp; steam room included</span></li>
+        <li><svg class="icon"><use href="#i-fitness"/></svg><span data-i18n="spa_benefit_gym">Fitness access included</span></li>
+        <li><svg class="icon"><use href="#i-leaf"/></svg><span data-i18n="spa_benefit_massage">10% off massages</span></li>
+      </ul>
+    </div>
+
+    <div class="spa-grid">
+      <div class="spa-card reveal">
+        <div class="slider" data-slider data-lightbox-group="pool">
+          <div class="slider-track">
+            <div class="slider-slide"><img src="assets/images/pool/01.jpg" data-i18n-alt="pool_img1_alt" alt="Sky Wellness swimming pool with city views"></div>
+            <div class="slider-slide"><img src="assets/images/pool/02.jpg" data-i18n-alt="pool_img2_alt" alt="Pool deck and loungers at Sky Wellness"></div>
+            <div class="slider-slide"><img src="assets/images/pool/03.jpg" data-i18n-alt="pool_img3_alt" alt="Coffee and relaxation area beside the Sky Wellness pool"></div>
+            <div class="slider-slide"><img src="assets/images/pool/04.jpg" data-i18n-alt="pool_img4_alt" alt="Poolside bar area at Sky Wellness"></div>
+            <div class="slider-slide"><img src="assets/images/pool/05.jpg" data-i18n-alt="pool_img5_alt" alt="Evening view of the Sky Wellness pool area"></div>
+          </div>
+          <button type="button" class="slider-nav slider-prev" data-i18n-aria="slider_prev" aria-label="Previous photo"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
+          <button type="button" class="slider-nav slider-next" data-i18n-aria="slider_next" aria-label="Next photo"><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+          <div class="slider-dots"></div>
+          <div class="slider-counter"><span class="current">1</span> / <span class="total">5</span></div>
+        </div>
+        <div class="spa-body">
+          <div class="spa-icon"><svg class="icon"><use href="#i-pool"/></svg></div>
+          <h3 data-i18n="spa_pool_title">Sky Wellness Pool</h3>
+          <p data-i18n="spa_pool_desc">Begin the day with a swim or slow down beside the pool. Through our Sky Wellness collaboration, access is included with every stay.</p>
+          <span class="badge" data-i18n="spa_free_badge">Included with every stay</span>
+        </div>
+      </div>
+
+      <div class="spa-card reveal reveal-delay-1">
+        <div class="spa-media">
+          <img src="assets/images/sauna/01.jpg" data-i18n-alt="sauna_img1_alt" alt="Sauna at Sky Wellness in Cevahir Sky City">
+        </div>
+        <div class="spa-body">
+          <div class="spa-icon"><svg class="icon"><use href="#i-steam"/></svg></div>
+          <h3 data-i18n="spa_sauna_title">Sauna &amp; Steam Room</h3>
+          <p data-i18n="spa_sauna_desc">Unwind in the sauna and steam room at Sky Wellness, with complimentary access included for Merdz apartment guests.</p>
+          <span class="badge" data-i18n="spa_free_badge">Included with every stay</span>
+        </div>
+      </div>
+
+      <div class="spa-card reveal">
+        <div class="spa-media grid-2">
+          <img src="assets/images/gym/01.jpg" data-i18n-alt="gym_img1_alt" alt="Sky Wellness fitness center with cardio and strength equipment">
+          <img src="assets/images/gym/02.jpg" data-i18n-alt="gym_img2_alt" alt="Fitness equipment at Sky Wellness">
+        </div>
+        <div class="spa-body">
+          <div class="spa-icon"><svg class="icon"><use href="#i-fitness"/></svg></div>
+          <h3 data-i18n="spa_gym_title">Sky Wellness Fitness Center</h3>
+          <p data-i18n="spa_gym_desc">Keep your routine going at the fully equipped Sky Wellness fitness center, conveniently located within the same complex and included with your stay.</p>
+          <span class="badge" data-i18n="spa_free_badge">Included with every stay</span>
+        </div>
+      </div>
+
+      <div class="spa-card reveal reveal-delay-1">
+        <div class="spa-media">
+          <img src="assets/images/massage/01.jpg" data-i18n-alt="massage_img1_alt" alt="Massage studio at Sky Wellness">
+        </div>
+        <div class="spa-body">
+          <div class="spa-icon"><svg class="icon"><use href="#i-leaf"/></svg></div>
+          <h3 data-i18n="spa_massage_title">Sky Wellness Massage Studio</h3>
+          <p data-i18n="spa_massage_desc">Complete your wellness experience with a massage at Sky Wellness. Merdz apartment guests receive an exclusive 10% discount.</p>
+          <span class="badge" data-i18n="spa_massage_badge">Exclusive 10% guest discount</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================
+     GALLERY
+============================================ -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow" data-i18n="gallery_eyebrow">Gallery</p>
+      <h2 data-i18n="gallery_title">A closer look around</h2>
+      <p data-i18n="gallery_lead">Browse photos by room, or view everything at once. Tap any photo to open it full-size.</p>
+    </div>
+    <div class="gallery-filters" role="tablist" data-i18n-aria="gallery_filters_label" aria-label="Filter gallery by category">
+      <button type="button" class="is-active" data-filter="all" data-i18n="filter_all">All</button>
+      <button type="button" data-filter="bedroom1" data-i18n="filter_bedroom1">Bedroom 1</button>
+      <button type="button" data-filter="bedroom2" data-i18n="filter_bedroom2">Bedroom 2</button>
+      <button type="button" data-filter="pool" data-i18n="filter_pool">Pool</button>
+      <button type="button" data-filter="sauna" data-i18n="filter_sauna">Sauna</button>
+      <button type="button" data-filter="gym" data-i18n="filter_gym">Gym</button>
+      <button type="button" data-filter="exterior" data-i18n="filter_exterior">Exterior</button>
+      <button type="button" data-filter="massage" data-i18n="filter_massage">Massage</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid" data-lightbox-group="gallery">
+      <!-- Bedroom 1 -->
+      <button type="button" class="gallery-item" data-category="bedroom1"><img src="assets/images/bedroom1/01.jpg" data-i18n-alt="bedroom1_img1_alt" alt="Bedroom 1 with two single beds and warm bedding"></button>
+      <button type="button" class="gallery-item" data-category="bedroom1"><img src="assets/images/bedroom1/02.jpg" data-i18n-alt="bedroom1_img2_alt" alt="Bedroom 1 with room-darkening shades and wardrobe storage"></button>
+      <button type="button" class="gallery-item" data-category="bedroom1"><img src="assets/images/bedroom1/03.jpg" data-i18n-alt="bedroom1_img3_alt" alt="Bedroom 1 seating area with television"></button>
+      <button type="button" class="gallery-item" data-category="bedroom1"><img src="assets/images/bedroom1/04.jpg" data-i18n-alt="bedroom1_img4_alt" alt="Close view of Bedroom 1 bedding and decor"></button>
+      <!-- Bedroom 2 -->
+      <button type="button" class="gallery-item" data-category="bedroom2"><img src="assets/images/bedroom2/01.jpg" data-i18n-alt="bedroom2_img1_alt" alt="Bedroom 2 with king-size bed and soft lighting"></button>
+      <button type="button" class="gallery-item" data-category="bedroom2"><img src="assets/images/bedroom2/02.jpg" data-i18n-alt="bedroom2_img2_alt" alt="Bedroom 2 wardrobe and storage area"></button>
+      <button type="button" class="gallery-item" data-category="bedroom2"><img src="assets/images/bedroom2/03.jpg" data-i18n-alt="bedroom2_img3_alt" alt="Bedroom 2 view towards the window"></button>
+      <button type="button" class="gallery-item" data-category="bedroom2"><img src="assets/images/bedroom2/04.jpg" data-i18n-alt="bedroom2_img4_alt" alt="Bedroom 2 bedside detail with lamp"></button>
+      <button type="button" class="gallery-item" data-category="bedroom2"><img src="assets/images/bedroom2/05.jpg" data-i18n-alt="bedroom2_img5_alt" alt="Bedroom 2 seating corner"></button>
+      <button type="button" class="gallery-item" data-category="bedroom2"><img src="assets/images/bedroom2/06.jpg" data-i18n-alt="bedroom2_img6_alt" alt="Bedroom 2 in the evening with warm lighting"></button>
+      <!-- Pool -->
+      <button type="button" class="gallery-item" data-category="pool"><img src="assets/images/pool/01.jpg" data-i18n-alt="pool_img1_alt" alt="Sky Wellness swimming pool with city views"></button>
+      <button type="button" class="gallery-item" data-category="pool"><img src="assets/images/pool/02.jpg" data-i18n-alt="pool_img2_alt" alt="Pool deck and loungers at Sky Wellness"></button>
+      <button type="button" class="gallery-item" data-category="pool"><img src="assets/images/pool/03.jpg" data-i18n-alt="pool_img3_alt" alt="Coffee and relaxation area beside the Sky Wellness pool"></button>
+      <button type="button" class="gallery-item" data-category="pool"><img src="assets/images/pool/04.jpg" data-i18n-alt="pool_img4_alt" alt="Poolside bar area at Sky Wellness"></button>
+      <button type="button" class="gallery-item" data-category="pool"><img src="assets/images/pool/05.jpg" data-i18n-alt="pool_img5_alt" alt="Evening view of the Sky Wellness pool area"></button>
+      <!-- Sauna -->
+      <button type="button" class="gallery-item" data-category="sauna"><img src="assets/images/sauna/01.jpg" data-i18n-alt="sauna_img1_alt" alt="Sauna at Sky Wellness in Cevahir Sky City"></button>
+      <!-- Gym -->
+      <button type="button" class="gallery-item" data-category="gym"><img src="assets/images/gym/01.jpg" data-i18n-alt="gym_img1_alt" alt="Sky Wellness fitness center with cardio and strength equipment"></button>
+      <button type="button" class="gallery-item" data-category="gym"><img src="assets/images/gym/02.jpg" data-i18n-alt="gym_img2_alt" alt="Fitness equipment at Sky Wellness"></button>
+      <!-- Exterior -->
+      <button type="button" class="gallery-item" data-category="exterior"><img src="assets/images/exterior/01.jpg" data-i18n-alt="exterior_img1_alt" alt="Exterior view of Cevahir Sky City, Skopje"></button>
+      <button type="button" class="gallery-item" data-category="exterior"><img src="assets/images/exterior/02.jpg" data-i18n-alt="exterior_img2_alt" alt="Building entrance at Cevahir Sky City"></button>
+      <button type="button" class="gallery-item" data-category="exterior"><img src="assets/images/exterior/03.jpg" data-i18n-alt="exterior_img3_alt" alt="View of Cevahir Sky City towers"></button>
+      <button type="button" class="gallery-item" data-category="exterior"><img src="assets/images/garage/01.jpg" data-i18n-alt="garage_img1_alt" alt="Private parking garage at Cevahir Sky City"></button>
+      <!-- Massage -->
+      <button type="button" class="gallery-item" data-category="massage"><img src="assets/images/massage/01.jpg" data-i18n-alt="massage_img1_alt" alt="Massage studio at Sky Wellness"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     LOCATION
+============================================ -->
+<section class="location" id="location">
+  <div class="container">
+    <div class="location-grid">
+      <div class="location-copy reveal">
+        <p class="eyebrow" data-i18n="location_eyebrow">Location</p>
+        <h2 data-i18n="location_title">Cevahir Sky City, Skopje</h2>
+        <p data-i18n="location_p1">The apartment sits within Cevahir Sky City, a modern residential complex close to the centre of Skopje &mdash; an easy base for exploring the city, with secure on-site parking and a quiet, residential feel once you&rsquo;re home.</p>
+        <div class="location-address">
+          <svg class="icon"><use href="#i-pin"/></svg>
+          <div>
+            <strong data-i18n="location_address_label">Address</strong>
+            <span>Ul. 1615 C, Kula 19, Apt. 183, Skopje 1000, North Macedonia</span>
+          </div>
+        </div>
+        <a href="#" id="mapsButton" class="btn btn-outline" target="_blank" rel="noopener">
+          <span data-i18n="location_directions">Get Directions</span>
+          <svg class="icon"><use href="#i-external"/></svg>
+        </a>
+        <div class="location-exterior" data-lightbox-group="exterior">
+          <button type="button" data-category="exterior"><img src="assets/images/exterior/01.jpg" data-i18n-alt="exterior_img1_alt" alt="Exterior view of Cevahir Sky City, Skopje"></button>
+          <button type="button" data-category="exterior"><img src="assets/images/exterior/02.jpg" data-i18n-alt="exterior_img2_alt" alt="Building entrance at Cevahir Sky City"></button>
+          <button type="button" data-category="exterior"><img src="assets/images/exterior/03.jpg" data-i18n-alt="exterior_img3_alt" alt="View of Cevahir Sky City towers"></button>
+        </div>
+      </div>
+      <div class="location-map reveal reveal-delay-1">
+        <iframe id="mapsEmbed" src="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-i18n-title="location_map_title" title="Map showing Merdz Spa location in Skopje"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     TRANSPORT / PREVOZ
+============================================ -->
+<section class="transport" id="transport">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="transport_eyebrow">Airport Transfer</p>
+      <h2 data-i18n="transport_title">A smooth arrival, a calm departure</h2>
+    </div>
+
+    <!-- Animated route scene -->
+    <div class="transport-stage reveal" id="transportStage">
+      <svg class="ts-svg" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid meet" role="img" data-i18n-aria="transport_stage_alt" aria-label="Illustration of a private car on the route between Skopje Airport and the apartments">
+        <defs>
+          <linearGradient id="tsSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#CFE0E6"/>
+            <stop offset="0.5" stop-color="#E9E7DA"/>
+            <stop offset="1" stop-color="#F6F2E9"/>
+          </linearGradient>
+          <radialGradient id="tsSun" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#FBEBC8" stop-opacity="0.95"/>
+            <stop offset="1" stop-color="#FBEBC8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="tsBld" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5E7E6F"/>
+            <stop offset="1" stop-color="#3C584B"/>
+          </linearGradient>
+          <linearGradient id="tsRoad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#DCD4C4"/>
+            <stop offset="1" stop-color="#CBC2AE"/>
+          </linearGradient>
+          <linearGradient id="tsBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3C372E"/>
+            <stop offset="0.55" stop-color="#28241E"/>
+            <stop offset="1" stop-color="#1A1712"/>
+          </linearGradient>
+          <linearGradient id="tsGlass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#C2D7DE"/>
+            <stop offset="1" stop-color="#7FA6B4"/>
+          </linearGradient>
+          <radialGradient id="tsTire" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#4A453C"/>
+            <stop offset="1" stop-color="#15120E"/>
+          </radialGradient>
+          <radialGradient id="tsRim" cx="0.42" cy="0.4" r="0.62">
+            <stop offset="0" stop-color="#F3DBA0"/>
+            <stop offset="1" stop-color="#BA8A3D"/>
+          </radialGradient>
+          <radialGradient id="tsHead" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#FFE9B0" stop-opacity="0.95"/>
+            <stop offset="1" stop-color="#FFE9B0" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="tsWin" width="18" height="20" patternUnits="userSpaceOnUse">
+            <rect x="3" y="4" width="9" height="11" rx="1.5" fill="#CFE1DA" opacity="0.8"/>
+          </pattern>
+          <clipPath id="tsTowerClip">
+            <path d="M1004 300 L1004 152 Q1004 140 1016 140 L1092 140 Q1104 140 1104 152 L1104 300 Z"/>
+          </clipPath>
+        </defs>
+
+        <!-- Sky -->
+        <rect x="0" y="0" width="1200" height="380" fill="url(#tsSky)"/>
+
+        <!-- Far layer: sun glow + distant skyline -->
+        <g class="ts-far">
+          <circle cx="1040" cy="86" r="78" fill="url(#tsSun)"/>
+          <g fill="#BFD0CB" opacity="0.5">
+            <rect x="120" y="252" width="60" height="50" rx="3"/>
+            <rect x="300" y="232" width="48" height="70" rx="3"/>
+            <rect x="520" y="258" width="70" height="44" rx="3"/>
+            <rect x="742" y="244" width="40" height="58" rx="3"/>
+            <rect x="856" y="262" width="56" height="40" rx="3"/>
+          </g>
+        </g>
+
+        <!-- Ground / road -->
+        <g class="ts-ground">
+          <rect x="0" y="300" width="1200" height="80" fill="url(#tsRoad)"/>
+          <rect x="0" y="300" width="1200" height="2" fill="#EFE9DB" opacity="0.7"/>
+          <line class="ts-roadline" x1="0" y1="334" x2="1200" y2="334" stroke="#F3EDDF" stroke-width="4" stroke-dasharray="34 22" opacity="0.85"/>
+        </g>
+
+        <!-- Mid layer: building, plane, route -->
+        <g class="ts-mid">
+          <!-- Destination tower -->
+          <path d="M1004 300 L1004 152 Q1004 140 1016 140 L1092 140 Q1104 140 1104 152 L1104 300 Z" fill="url(#tsBld)"/>
+          <rect x="1004" y="140" width="100" height="160" fill="url(#tsWin)" clip-path="url(#tsTowerClip)"/>
+          <rect x="1015" y="200" width="9" height="11" rx="1.5" fill="#F0D79B" clip-path="url(#tsTowerClip)"/>
+          <rect x="1051" y="170" width="9" height="11" rx="1.5" fill="#F0D79B" clip-path="url(#tsTowerClip)"/>
+          <rect x="1079" y="236" width="9" height="11" rx="1.5" fill="#F0D79B" clip-path="url(#tsTowerClip)"/>
+          <rect x="1026" y="116" width="56" height="26" rx="4" fill="url(#tsBld)"/>
+          <rect x="1004" y="148" width="100" height="3" fill="#C99A45" opacity="0.7"/>
+          <line x1="1054" y1="116" x2="1054" y2="100" stroke="#3C584B" stroke-width="2"/>
+          <circle class="ts-beacon" cx="1054" cy="98" r="3" fill="#D5A24E"/>
+          <!-- Destination pin -->
+          <g class="ts-pin" transform="translate(1054 94)">
+            <path d="M0 0 C -12 -13 -12 -27 0 -31 C 12 -27 12 -13 0 0 Z" fill="#D5A24E" stroke="#B07C33" stroke-width="1.5"/>
+            <circle cx="0" cy="-19" r="4.5" fill="#F6F2E9"/>
+          </g>
+
+          <!-- Departing plane -->
+          <g class="ts-plane" transform="translate(232 94) rotate(-16)">
+            <path d="M-150 6 L-86 2" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.32"/>
+            <path d="M-122 15 L-84 11" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
+            <path d="M-58 -3 L-76 -26 L-64 -26 L-44 -4 Z" fill="#2A2620"/>
+            <path d="M2 3 L-30 28 L-12 28 L18 5 Z" fill="#1C1915"/>
+            <path d="M-74 0 C-58 -9 28 -10 60 -2 C 68 -1 68 1 60 2 C 28 10 -58 9 -74 0 Z" fill="#2A2620"/>
+            <path d="M-46 -2 L40 -2" stroke="#D5A24E" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5" opacity="0.9"/>
+          </g>
+
+          <!-- Route from airport to apartments -->
+          <g class="ts-route-grp">
+            <path class="ts-routeline" d="M300 132 C 480 36, 760 36, 1010 130" fill="none" stroke="#B07C33" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.5 15"/>
+            <circle cx="300" cy="132" r="5" fill="#B07C33"/>
+          </g>
+        </g>
+
+        <!-- Foreground: the car -->
+        <g class="ts-car-parallax">
+          <ellipse class="ts-carshadow" cx="619" cy="303" rx="152" ry="11" fill="#1E1A14" opacity="0.16"/>
+          <g class="ts-car-bob">
+            <g transform="translate(430 162) scale(0.92)">
+              <!-- Body -->
+              <path d="M50 108 C53 99 62 97 92 95 L120 93 C132 76 156 69 192 67 L250 66 C286 67 300 80 322 99 L352 103 C370 105 377 115 372 125 L360 131 L58 131 C48 131 46 118 50 108 Z" fill="url(#tsBody)"/>
+              <!-- Forward light cone -->
+              <path class="ts-headlight" d="M362 108 L424 94 L424 128 L362 118 Z" fill="url(#tsHead)" opacity="0.55"/>
+              <!-- Wheel wells -->
+              <circle cx="112" cy="120" r="33" fill="#16130F"/>
+              <circle cx="300" cy="120" r="33" fill="#16130F"/>
+              <!-- Glass -->
+              <path d="M132 92 C140 79 160 73 192 72 L245 71 C274 72 286 82 300 92 Z" fill="url(#tsGlass)"/>
+              <path d="M150 88 L176 76 L189 76 L165 88 Z" fill="#FFFFFF" opacity="0.18"/>
+              <line x1="216" y1="72" x2="216" y2="92" stroke="#1A1712" stroke-width="3"/>
+              <!-- Trim + character lines -->
+              <path d="M70 100 L350 100" stroke="#C99A45" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+              <path d="M62 116 L356 116" stroke="#000000" stroke-width="1.5" opacity="0.12"/>
+              <rect x="232" y="104" width="16" height="4" rx="2" fill="#C99A45" opacity="0.9"/>
+              <!-- Lights -->
+              <circle class="ts-headlight" cx="360" cy="110" r="5" fill="#FFE7A8"/>
+              <path d="M48 106 L56 107 L56 114 L48 115 Z" fill="#C24B33"/>
+              <!-- Wheels -->
+              <g>
+                <circle cx="112" cy="120" r="30" fill="url(#tsTire)"/>
+                <circle cx="112" cy="120" r="16" fill="url(#tsRim)"/>
+                <circle cx="112" cy="120" r="10" fill="#211D18"/>
+                <circle cx="112" cy="120" r="4" fill="url(#tsRim)"/>
+              </g>
+              <g>
+                <circle cx="300" cy="120" r="30" fill="url(#tsTire)"/>
+                <circle cx="300" cy="120" r="16" fill="url(#tsRim)"/>
+                <circle cx="300" cy="120" r="10" fill="#211D18"/>
+                <circle cx="300" cy="120" r="4" fill="url(#tsRim)"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Copy + form -->
+    <div class="transport-grid">
+      <div class="transport-copy reveal">
+        <p class="lead-intro" data-i18n="transport_intro">Need a smooth arrival or departure? We can arrange an optional private driver to take you from Skopje Airport directly to the apartments, or from the apartments back to the airport.</p>
+        <ul class="t-trust">
+          <li>
+            <span class="t-ic" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+            <div>
+              <strong data-i18n="transport_trust1_title">Optional service</strong>
+              <span data-i18n="transport_trust1_desc">Add it only if you want it — there&rsquo;s no obligation and nothing to pay upfront.</span>
+            </div>
+          </li>
+          <li>
+            <span class="t-ic" aria-hidden="true"><svg class="icon"><use href="#i-car"/></svg></span>
+            <div>
+              <strong data-i18n="transport_trust2_title">Direct airport transfer</strong>
+              <span data-i18n="transport_trust2_desc">A private driver between Skopje Airport and the apartments — no taxi queues, no transfers.</span>
+            </div>
+          </li>
+          <li>
+            <span class="t-ic" aria-hidden="true"><svg class="icon"><use href="#i-whatsapp"/></svg></span>
+            <div>
+              <strong data-i18n="transport_trust3_title">Arranged on WhatsApp</strong>
+              <span data-i18n="transport_trust3_desc">Send your details and we&rsquo;ll confirm availability and price personally.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="transport-form-wrap reveal reveal-delay-1">
+        <form class="transport-form" id="transportForm" novalidate>
+          <h3 data-i18n="transport_form_title">Request a transfer</h3>
+          <p class="form-sub" data-i18n="transport_form_sub">We&rsquo;ll reply on WhatsApp to confirm availability and price.</p>
+
+          <div class="t-field">
+            <label for="t-name" data-i18n="transport_label_name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input class="t-input" type="text" id="t-name" name="name" autocomplete="name" required
+                   data-i18n-ph="transport_ph_name" placeholder="e.g. Marko Stojanovski"
+                   aria-describedby="t-name-err">
+            <span class="t-error" id="t-name-err" role="alert"></span>
+          </div>
+
+          <div class="t-field">
+            <label for="t-phone" data-i18n="transport_label_phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+            <input class="t-input" type="tel" id="t-phone" name="phone" autocomplete="tel" inputmode="tel" required
+                   data-i18n-ph="transport_ph_phone" placeholder="e.g. +389 70 123 456"
+                   aria-describedby="t-phone-err">
+            <span class="t-error" id="t-phone-err" role="alert"></span>
+          </div>
+
+          <div class="t-field">
+            <label for="t-people" data-i18n="transport_label_people">Number of people <span class="req" aria-hidden="true">*</span></label>
+            <input class="t-input" type="number" id="t-people" name="people" min="1" max="12" step="1" inputmode="numeric" required
+                   data-i18n-ph="transport_ph_people" placeholder="e.g. 2"
+                   aria-describedby="t-people-err">
+            <span class="t-error" id="t-people-err" role="alert"></span>
+          </div>
+
+          <div class="t-field">
+            <label for="t-flight" data-i18n="transport_label_flight">Flight Number <span class="req" aria-hidden="true">*</span></label>
+            <input class="t-input" type="text" id="t-flight" name="flight" autocomplete="off" required
+                   data-i18n-ph="transport_ph_flight" placeholder="e.g. JU161"
+                   aria-describedby="t-flight-help t-flight-err">
+            <span class="t-help" id="t-flight-help" data-i18n="transport_flight_help">We&rsquo;ll track your flight so your driver is on time.</span>
+            <span class="t-error" id="t-flight-err" role="alert"></span>
+          </div>
+
+          <fieldset class="t-field">
+            <legend data-i18n="transport_label_direction">Direction</legend>
+            <div class="t-seg">
+              <input type="radio" id="t-dir-arrival" name="direction" value="arrival" checked>
+              <label for="t-dir-arrival"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg><span data-i18n="transport_dir_arrival">Airport &rarr; Apartments</span></label>
+              <input type="radio" id="t-dir-departure" name="direction" value="departure">
+              <label for="t-dir-departure"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg><span data-i18n="transport_dir_departure">Apartments &rarr; Airport</span></label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-gold" id="transportSubmit">
+            <span class="t-submit-spin" aria-hidden="true"></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            <span class="t-submit-label" data-i18n="transport_submit">Send request on WhatsApp</span>
+          </button>
+          <p class="t-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <span data-i18n="transport_note">We&rsquo;ll confirm availability and price on WhatsApp.</span>
+          </p>
+        </form>
+
+        <div class="t-success" id="transportSuccess" role="status" aria-live="polite" hidden>
+          <div class="t-success-ic" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></div>
+          <h3 data-i18n="transport_success_title">Request sent</h3>
+          <p data-i18n="transport_success_body">Thanks! We&rsquo;ve received your transfer request and will confirm availability and price on WhatsApp shortly.</p>
+          <p class="t-success-fallback">
+            <span data-i18n="transport_success_fallback">Didn&rsquo;t go through?</span>
+            <a href="#" id="transportWaFallback" target="_blank" rel="noopener" data-i18n="transport_success_wa">Open WhatsApp instead</a>
+          </p>
+          <button type="button" class="btn btn-outline btn-sm" id="transportAgain" data-i18n="transport_success_again">Send another request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     DIRECT BOOKING SYSTEM
+============================================ -->
+<section class="booking" id="booking">
+  <div class="container" id="directBooking">
+    <p class="eyebrow" data-bk="eyebrow">Direct booking</p>
+    <h2 data-bk="title">Reserve your apartment securely</h2>
+    <p class="lead" data-bk="lead">Check availability, enter your details and pay securely through PayPal or NLB Banka.</p>
+
+    <div class="booking-shell">
+      <div class="booking-card">
+        <div class="booking-progress" aria-label="Booking progress">
+          <div class="booking-progress-item is-active"><span data-bk="p1">Dates</span></div>
+          <div class="booking-progress-item"><span data-bk="p2">Details</span></div>
+          <div class="booking-progress-item"><span data-bk="p3">Payment</span></div>
+        </div>
+        <div class="booking-card-main">
+          <div class="booking-step" data-step="1">
+            <h3 data-bk="datesTitle">Choose your stay</h3>
+            <p class="booking-step-intro" data-bk="datesIntro">Select arrival and departure dates to see the exact total.</p>
+            <form id="availabilityForm" novalidate>
+              <div class="booking-grid three">
+                <div class="booking-field">
+                  <label for="bookingCheckIn" data-bk="checkIn">Check-in</label>
+                  <input type="date" id="bookingCheckIn" required>
+                  <span class="booking-error"></span>
+                </div>
+                <div class="booking-field">
+                  <label for="bookingCheckOut" data-bk="checkOut">Check-out</label>
+                  <input type="date" id="bookingCheckOut" required>
+                  <span class="booking-error"></span>
+                </div>
+                <div class="booking-field">
+                  <label for="bookingGuests" data-bk="guests">Guests</label>
+                  <select id="bookingGuests" required>
+                    <option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option>
+                  </select>
+                  <span class="booking-error"></span>
+                </div>
+              </div>
+              <div class="booking-actions-row">
+                <button type="submit" class="btn btn-gold" id="checkAvailabilityBtn" data-label="check">
+                  <span class="booking-btn-label" data-bk="check">Check availability</span><span class="booking-loader"></span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="booking-step" data-step="2" hidden>
+            <h3 data-bk="detailsTitle">Guest details</h3>
+            <p class="booking-step-intro" data-bk="detailsIntro">These details will be used for your reservation confirmation.</p>
+            <form id="detailsForm" novalidate>
+              <div class="booking-grid two">
+                <div class="booking-field">
+                  <label for="guestName" data-bk="fullName">Full name</label>
+                  <input id="guestName" autocomplete="name" data-bk-ph="fullNamePh" placeholder="e.g. Filip Alchevski" required>
+                  <span class="booking-error"></span>
+                </div>
+                <div class="booking-field">
+                  <label for="guestEmail" data-bk="email">Email address</label>
+                  <input id="guestEmail" type="email" autocomplete="email" data-bk-ph="emailPh" placeholder="you@example.com" required>
+                  <span class="booking-error"></span>
+                </div>
+                <div class="booking-field">
+                  <label for="guestPhone" data-bk="phone">Phone / WhatsApp</label>
+                  <input id="guestPhone" type="tel" autocomplete="tel" data-bk-ph="phonePh" placeholder="+389…" required>
+                  <span class="booking-error"></span>
+                </div>
+                <div class="booking-field">
+                  <label for="guestCountry" data-bk="country">Country</label>
+                  <input id="guestCountry" autocomplete="country-name" data-bk-ph="countryPh" placeholder="North Macedonia">
+                  <span class="booking-error"></span>
+                </div>
+              </div>
+              <div class="booking-field">
+                <label for="guestNotes" data-bk="notes">Special requests (optional)</label>
+                <textarea id="guestNotes" data-bk-ph="notesPh" placeholder="Arrival time, baby cot, or anything else we should know"></textarea>
+              </div>
+              <label class="booking-consent">
+                <input type="checkbox" id="bookingTerms">
+                <span data-bk="terms">I accept the booking, cancellation and privacy terms.</span>
+              </label>
+              <div class="booking-error" id="termsError"></div>
+              <div class="booking-actions-row">
+                <button type="button" class="btn btn-outline" id="detailsBack" data-bk="back">Back</button>
+                <button type="submit" class="btn btn-gold"><span data-bk="continuePay">Continue to payment</span></button>
+              </div>
+            </form>
+          </div>
+
+          <div class="booking-step" data-step="3" hidden>
+            <h3 data-bk="paymentTitle">Choose payment method</h3>
+            <p class="booking-step-intro" data-bk="paymentIntro">Your dates are held while you complete payment.</p>
+            <div class="payment-methods">
+              <label class="payment-method">
+                <input type="radio" name="paymentMethod" value="paypal" checked>
+                <span class="payment-method-card">
+                  <span class="payment-logo paypal">PayPal</span>
+                  <span class="payment-copy"><strong>PayPal</strong><small data-bk="paypalDesc">Pay securely with your PayPal account or an eligible card.</small></span>
+                  <span class="payment-badge demo" id="paypalBadge">Test mode</span>
+                </span>
+              </label>
+              <label class="payment-method">
+                <input type="radio" name="paymentMethod" value="nlb">
+                <span class="payment-method-card">
+                  <span class="payment-logo nlb">NLB</span>
+                  <span class="payment-copy"><strong>NLB Banka</strong><small data-bk="nlbDesc">Pay by bank card through NLB Banka’s secure hosted payment page.</small></span>
+                  <span class="payment-badge demo" id="nlbBadge">Test mode</span>
+                </span>
+              </label>
+            </div>
+            <div id="paypalArea"><div id="paypal-button-container"></div></div>
+            <div id="nlbArea" hidden>
+              <div class="booking-actions-row">
+                <button type="button" class="btn btn-gold" id="nlbPayBtn" data-label="payNow">
+                  <span class="booking-btn-label" data-bk="payNow">Pay now</span><span class="booking-loader"></span>
+                </button>
+              </div>
+            </div>
+            <div class="booking-direct-note">
+              <svg class="icon"><use href="#i-shield"/></svg><span data-bk="secure">Card details are processed by the selected payment provider and are never stored on this website.</span>
+            </div>
+            <div class="booking-actions-row"><button type="button" class="btn btn-outline" id="paymentBack" data-bk="back">Back</button></div>
+          </div>
+
+          <div class="booking-success" id="bookingSuccess" hidden>
+            <div class="booking-success-icon">✓</div>
+            <h3 data-bk="successTitle">Reservation confirmed</h3>
+            <p data-bk="successText">Your payment was accepted and the selected dates are now reserved.</p>
+            <div class="booking-reference"><span data-bk="reference">Booking reference</span>: <span id="bookingReference"></span></div>
+            <div class="booking-actions-row" style="justify-content:center"><button class="btn btn-gold" type="button" id="newBookingBtn" data-bk="newBooking">Make another booking</button></div>
+          </div>
+
+          <div class="booking-status" id="bookingStatus" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <aside class="booking-summary">
+        <div class="booking-summary-photo"><img src="assets/images/bedroom2/01.jpg" alt="Merdz Spa apartment bedroom"></div>
+        <h3 data-bk="summary">Your stay</h3>
+        <div id="summaryEmpty"><p class="summary-note" data-bk="notSelected">Select dates to calculate</p></div>
+        <div id="summaryData" hidden>
+          <div class="summary-line"><span data-bk="apartment">Entire two-bedroom apartment</span><strong>1</strong></div>
+          <div class="summary-line"><span data-bk="dates">Dates</span><strong id="summaryDates">—</strong></div>
+          <div class="summary-line"><span data-bk="nights">Nights</span><strong id="summaryNights">—</strong></div>
+          <div class="summary-line"><span data-bk="nightly">Nightly rate</span><strong id="summaryRate">—</strong></div>
+          <div class="summary-line"><span data-bk="cleaning">Cleaning fee</span><strong id="summaryCleaning">—</strong></div>
+          <div class="summary-total"><span data-bk="total">Total</span><strong id="summaryTotal">—</strong></div>
+        </div>
+        <p class="summary-note" data-bk="included">Includes complimentary Sky Wellness access and 10% off massages.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================
+     CONTACT
+============================================ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow" data-i18n="contact_eyebrow">Contact</p>
+      <h2 data-i18n="contact_title">Questions? We&rsquo;re here to help</h2>
+      <p data-i18n="contact_lead">Reach out directly by phone, WhatsApp or Viber &mdash; we&rsquo;re happy to help before, during or after your stay.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="icon-wrap"><svg class="icon"><use href="#i-phone"/></svg></div>
+        <h3 data-i18n="contact_call_title">Call</h3>
+        <p>072 224 378</p>
+        <a href="tel:+38972224378" class="btn btn-outline btn-sm">
+          <span data-i18n="cta_call">Call Now</span>
+        </a>
+      </div>
+      <div class="contact-card reveal reveal-delay-1">
+        <div class="icon-wrap"><svg class="icon"><use href="#i-whatsapp"/></svg></div>
+        <h3 data-i18n="contact_whatsapp_title">WhatsApp / Viber</h3>
+        <p data-i18n="contact_whatsapp_desc">Message us anytime</p>
+        <a href="https://wa.me/38972224378" class="btn btn-outline btn-sm" target="_blank" rel="noopener">
+          <span data-i18n="contact_whatsapp_cta">Open WhatsApp</span>
+        </a>
+      </div>
+      <div class="contact-card reveal reveal-delay-2">
+        <div class="icon-wrap"><svg class="icon"><use href="#i-instagram"/></svg></div>
+        <h3 data-i18n="contact_instagram_title">Instagram</h3>
+        <p>@merdz_spa</p>
+        <a href="https://www.instagram.com/merdz_spa/" class="btn btn-outline btn-sm" target="_blank" rel="noopener">
+          <span data-i18n="contact_instagram_cta">Follow Us</span>
+        </a>
+      </div>
+      <div class="contact-card reveal reveal-delay-3">
+        <div class="icon-wrap"><svg class="icon"><use href="#i-pin"/></svg></div>
+        <h3 data-i18n="contact_location_title">Location</h3>
+        <p data-i18n="contact_location_desc">Cevahir Sky City, Skopje</p>
+        <a href="#" id="contactMapsButton" class="btn btn-outline btn-sm" target="_blank" rel="noopener">
+          <span data-i18n="location_directions">Get Directions</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================
+     FOOTER
+============================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand reveal">
+        <a href="#home" class="logo">Merdz<span>Spa</span></a>
+        <p data-i18n="footer_tagline">A private Sky City apartment with complimentary Sky Wellness guest privileges in Skopje.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/merdz_spa/" target="_blank" rel="noopener" data-i18n-aria="contact_instagram_title" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>
+          <a href="https://wa.me/38972224378" target="_blank" rel="noopener" data-i18n-aria="contact_whatsapp_title" aria-label="WhatsApp"><svg class="icon"><use href="#i-whatsapp"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col reveal reveal-delay-1">
+        <h4 data-i18n="footer_links_title">Quick Links</h4>
+        <ul>
+          <li><a href="#about" data-i18n="nav_about">About</a></li>
+          <li><a href="#bedrooms" data-i18n="nav_bedrooms">Bedrooms</a></li>
+          <li><a href="#spa" data-i18n="nav_spa">Spa &amp; Wellness</a></li>
+          <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+          <li><a href="#location" data-i18n="nav_location">Location</a></li>
+          <li><a href="#transport" data-i18n="nav_transport">Transport</a></li>
+        </ul>
+      </div>
+      <div class="footer-col reveal reveal-delay-2">
+        <h4 data-i18n="footer_contact_title">Contact</h4>
+        <ul>
+          <li><a href="tel:+38972224378">072 224 378</a></li>
+          <li><a href="https://wa.me/38972224378" target="_blank" rel="noopener">WhatsApp / Viber</a></li>
+          <li><a href="https://www.instagram.com/merdz_spa/" target="_blank" rel="noopener">Instagram @merdz_spa</a></li>
+          <li><span>Ul. 1615 C, Kula 19, Apt. 183, Skopje</span></li>
+        </ul>
+      </div>
+      <div class="footer-col reveal reveal-delay-3">
+        <h4 data-i18n="footer_booking_title">Booking</h4>
+        <ul>
+          <li><a href="#" id="footerAirbnb" target="_blank" rel="noopener" data-i18n="cta_airbnb">Book on Airbnb</a></li>
+          <li><a href="#" id="footerBooking" target="_blank" rel="noopener" class="is-placeholder" data-i18n="cta_booking">Book on Booking.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer_copyright">&copy; 2026 Merdz Spa &amp; Fitness Sky Apartments. All rights reserved.</span>
+      <button type="button" class="footer-bottom-link" id="footerToTop" data-i18n="back_to_top">Back to top</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================
+     LIGHTBOX
+============================================ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" data-i18n-aria="lightbox_label" aria-label="Image viewer">
+  <button type="button" class="lightbox-close" id="lightboxClose" data-i18n-aria="lightbox_close" aria-label="Close">
+    <svg class="icon"><use href="#i-close"/></svg>
+  </button>
+  <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" data-i18n-aria="slider_prev" aria-label="Previous photo">
+    <svg class="icon"><use href="#i-arrow-left"/></svg>
+  </button>
+  <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" data-i18n-aria="slider_next" aria-label="Next photo">
+    <svg class="icon"><use href="#i-arrow-right"/></svg>
+  </button>
+  <figure class="lightbox-figure">
+    <img id="lightboxImg" src="" alt="">
+    <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+  </figure>
+</div>
+
+<!-- ============================================
+     STICKY MOBILE CTA
+============================================ -->
+<div class="sticky-cta">
+  <a href="#booking" id="stickyBookDirect" class="btn btn-primary btn-sm">
+    <span data-i18n="nav_book">Book Now</span>
+  </a>
+  <a href="tel:+38972224378" class="btn btn-outline btn-sm">
+    <span data-i18n="cta_call">Call Now</span>
+  </a>
+</div>
+
+<!-- Back to top -->
+<button type="button" class="back-to-top" id="backToTop" data-i18n-aria="back_to_top" aria-label="Back to top">
+  <svg class="icon"><use href="#i-arrow-up"/></svg>
+</button>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================
+   CONFIG
+============================================ */
+var AIRBNB_URL = "https://www.airbnb.com/rooms/559762644896983643?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGn-RvY9iYT3l6oV56CmkDzGvfdkmadg-sbPe3F-8BrQzshNQlCgzYqa8cScNw_aem_CmUApK4GQHAGoqhn75_I8A&source_impression_id=p3_1781212018_P31WlamQ36DKrL8u";
+var BOOKING_URL = "";
+var TRANSPORT_WHATSAPP = "38971322322";
+/* CallMeBot relay — lets the form deliver the request straight into WhatsApp
+   without leaving the site. Activate once from the +38971322322 phone:
+   save +34 644 51 95 23 as a contact, send it
+   "I allow callmebot to send me messages", then paste the API key it replies
+   with below. While this is empty, the form falls back to opening WhatsApp
+   with the message pre-filled (one tap to send). */
+var CALLMEBOT_APIKEY = "5189415";
+var ADDRESS = "Ul. 1615 C, Kula 19, Apt. 183, Skopje 1000, North Macedonia";
+
+/* ============================================
+   I18N DICTIONARIES
+============================================ */
+var I18N = {
+en: {
+  page_title: "Merdz Spa & Fitness Sky Apartments | Skopje",
+  skip_link: "Skip to main content",
+
+  nav_home: "Home",
+  nav_about: "About",
+  nav_bedrooms: "Bedrooms",
+  nav_spa: "Spa & Wellness",
+  nav_gallery: "Gallery",
+  nav_location: "Location",
+  nav_contact: "Contact",
+  nav_book: "Book Now",
+  lang_switch_label: "Language switch",
+  nav_toggle_label: "Open menu",
+  nav_toggle_close_label: "Close menu",
+
+  hero_img_alt: "Sky Wellness swimming pool with panoramic views over Skopje",
+  hero_eyebrow: "Merdz Spa & Fitness Sky Apartments",
+  hero_title: "A private Sky City stay with complimentary Sky Wellness access",
+  hero_lead: "Through our collaboration with Sky Wellness, every stay includes complimentary access to the pool, sauna, steam room and fitness center — plus an exclusive 10% guest discount on massages, all within the same complex.",
+  cta_airbnb: "Book on Airbnb",
+  cta_booking: "Book on Booking.com",
+  cta_gallery: "View Gallery",
+  cta_call: "Call Now",
+  scroll_cue: "Scroll",
+
+  about_eyebrow: "About the Apartment",
+  about_title: "Your private retreat, elevated by Sky Wellness",
+  about_p1: "Merdz Spa & Fitness Sky Apartments is a private, self-contained apartment in Cevahir Sky City — one of Skopje’s most sought-after addresses. To make every stay more complete, our collaboration with Sky Wellness gives guests complimentary access to its pool, sauna, steam room and fitness center, all just steps from the apartment within the same complex.",
+  about_p2: "Every detail is designed around rest. Soft linens, warm lighting and calm, uncluttered rooms create a space where you can slow down — whether you’re here for a weekend escape, a longer stay, or simply a place to unwind after exploring the city.",
+  about_f1_title: "Calm & Privacy",
+  about_f1_desc: "The entire apartment is private — no shared spaces, no shared schedules. Just a quiet place to recharge.",
+  about_f2_title: "Sky Wellness Guest Privileges",
+  about_f2_desc: "Complimentary wellness access and 10% off massages, offered to every guest through our collaboration with Sky Wellness.",
+  about_f3_title: "Premium Location",
+  about_f3_desc: "Set within Cevahir Sky City, close to the centre of Skopje, with secure parking on site.",
+
+  bedrooms_eyebrow: "Bedrooms",
+  bedrooms_title: "Two private bedrooms, made for rest",
+  bedrooms_lead: "Each bedroom is designed for a good night’s sleep, with quality linens, room-darkening shades and climate control throughout the apartment.",
+
+  bedroom1_img1_alt: "Bedroom 1 with two single beds and warm bedding",
+  bedroom1_img2_alt: "Bedroom 1 with room-darkening shades and wardrobe storage",
+  bedroom1_img3_alt: "Bedroom 1 seating area with television",
+  bedroom1_img4_alt: "Close view of Bedroom 1 bedding and decor",
+  bedroom1_meta: "Two Single Beds",
+  bedroom1_name: "Bedroom 1",
+  bedroom1_desc: "Bedroom 1 offers two comfortable single beds — perfect for friends, siblings or solo travellers who’d like their own space. Room-darkening shades keep things calm for a proper night’s sleep, while air conditioning, heating and a TV add everyday comfort.",
+
+  slider_prev: "Previous photo",
+  slider_next: "Next photo",
+  slider_goto_prefix: "Go to photo",
+
+  tag_ac: "Air conditioning",
+  tag_linens: "Bed linens",
+  tag_storage: "Clothing storage",
+  tag_heating: "Heating",
+  tag_tv: "TV",
+  tag_shades: "Room-darkening shades",
+  tag_hangers: "Hangers",
+  tag_pillows: "Extra pillows & blankets",
+  tag_crib: "Crib",
+
+  bedroom2_img1_alt: "Bedroom 2 with king-size bed and soft lighting",
+  bedroom2_img2_alt: "Bedroom 2 wardrobe and storage area",
+  bedroom2_img3_alt: "Bedroom 2 view towards the window",
+  bedroom2_img4_alt: "Bedroom 2 bedside detail with lamp",
+  bedroom2_img5_alt: "Bedroom 2 seating corner",
+  bedroom2_img6_alt: "Bedroom 2 in the evening with warm lighting",
+  bedroom2_meta: "King Bed",
+  bedroom2_name: "Bedroom 2",
+  bedroom2_desc: "Bedroom 2 is the apartment’s main suite, built around a generous king-size bed. Air conditioning keeps the room comfortable in every season, and built-in wardrobe storage makes it easy to settle in for longer stays.",
+
+  spa_eyebrow: "Merdz × Sky Wellness",
+  spa_title: "A complete wellness experience, included with your stay",
+  spa_lead: "Our collaboration with Sky Wellness adds more to every booking: complimentary access to premium pool, spa and fitness facilities, plus 10% off massages — just steps from your apartment.",
+  spa_access_kicker: "Guest benefit through our collaboration",
+  spa_access_title: "Your private stay, complemented by Sky Wellness",
+  spa_access_desc: "As a Merdz guest, your private apartment stay comes with complimentary access to Sky Wellness, the fitness & health club within Cevahir Sky City. Enjoy the pool, sauna, steam room and fitness center at no additional cost, together with an exclusive 10% guest discount on massage treatments.",
+  spa_access_link: "Meet our wellness partner",
+  spa_benefits_label: "Included Sky Wellness guest benefits",
+  spa_benefit_pool: "Pool access included",
+  spa_benefit_spa: "Sauna & steam room included",
+  spa_benefit_gym: "Fitness access included",
+  spa_benefit_massage: "10% off massages",
+  spa_free_badge: "Included with every stay",
+
+  pool_img1_alt: "Sky Wellness swimming pool with city views",
+  pool_img2_alt: "Pool deck and loungers at Sky Wellness",
+  pool_img3_alt: "Coffee and relaxation area beside the Sky Wellness pool",
+  pool_img4_alt: "Poolside bar area at Sky Wellness",
+  pool_img5_alt: "Evening view of the Sky Wellness pool area",
+  spa_pool_title: "Sky Wellness Pool",
+  spa_pool_desc: "Begin the day with a swim or slow down beside the pool. Through our Sky Wellness collaboration, access is included with every stay.",
+
+  sauna_img1_alt: "Sauna at Sky Wellness in Cevahir Sky City",
+  spa_sauna_title: "Sauna & Steam Room",
+  spa_sauna_desc: "Unwind in the sauna and steam room at Sky Wellness, with complimentary access included for Merdz apartment guests.",
+
+  gym_img1_alt: "Sky Wellness fitness center with cardio and strength equipment",
+  gym_img2_alt: "Fitness equipment at Sky Wellness",
+  spa_gym_title: "Sky Wellness Fitness Center",
+  spa_gym_desc: "Keep your routine going at the fully equipped Sky Wellness fitness center, conveniently located within the same complex and included with your stay.",
+
+  massage_img1_alt: "Massage studio at Sky Wellness",
+  spa_massage_title: "Sky Wellness Massage Studio",
+  spa_massage_desc: "Complete your wellness experience with a massage at Sky Wellness. Merdz apartment guests receive an exclusive 10% discount.",
+  spa_massage_badge: "Exclusive 10% guest discount",
+
+  gallery_eyebrow: "Gallery",
+  gallery_title: "A closer look around",
+  gallery_lead: "Browse photos by room, or view everything at once. Tap any photo to open it full-size.",
+  gallery_filters_label: "Filter gallery by category",
+  filter_all: "All",
+  filter_bedroom1: "Bedroom 1",
+  filter_bedroom2: "Bedroom 2",
+  filter_pool: "Pool",
+  filter_sauna: "Sauna",
+  filter_gym: "Gym",
+  filter_exterior: "Exterior",
+  filter_massage: "Massage",
+
+  exterior_img1_alt: "Exterior view of Cevahir Sky City, Skopje",
+  exterior_img2_alt: "Building entrance at Cevahir Sky City",
+  exterior_img3_alt: "View of Cevahir Sky City towers",
+  garage_img1_alt: "Private parking garage at Cevahir Sky City",
+
+  location_eyebrow: "Location",
+  location_title: "Cevahir Sky City, Skopje",
+  location_p1: "The apartment sits within Cevahir Sky City, a modern residential complex close to the centre of Skopje — an easy base for exploring the city, with secure on-site parking and a quiet, residential feel once you’re home.",
+  location_address_label: "Address",
+  location_directions: "Get Directions",
+  location_map_title: "Map showing Merdz Spa location in Skopje",
+
+  nav_transport: "Transport",
+  transport_eyebrow: "Airport Transfer",
+  transport_title: "A smooth arrival, a calm departure",
+  transport_stage_alt: "Illustration of a private car on the route between Skopje Airport and the apartments",
+  transport_intro: "Need a smooth arrival or departure? We can arrange an optional private driver to take you from Skopje Airport directly to the apartments, or from the apartments back to the airport.",
+  transport_trust1_title: "Optional service",
+  transport_trust1_desc: "Add it only if you want it — there’s no obligation and nothing to pay upfront.",
+  transport_trust2_title: "Direct airport transfer",
+  transport_trust2_desc: "A private driver between Skopje Airport and the apartments — no taxi queues, no transfers.",
+  transport_trust3_title: "Arranged on WhatsApp",
+  transport_trust3_desc: "Send your details and we’ll confirm availability and price personally.",
+  transport_form_title: "Request a transfer",
+  transport_form_sub: "We’ll reply on WhatsApp to confirm availability and price.",
+  transport_label_name: "Full name <span class=\"req\" aria-hidden=\"true\">*</span>",
+  transport_ph_name: "e.g. Marko Stojanovski",
+  transport_label_phone: "Phone number <span class=\"req\" aria-hidden=\"true\">*</span>",
+  transport_ph_phone: "e.g. +389 70 123 456",
+  transport_label_people: "Number of people <span class=\"req\" aria-hidden=\"true\">*</span>",
+  transport_ph_people: "e.g. 2",
+  transport_label_flight: "Flight Number <span class=\"req\" aria-hidden=\"true\">*</span>",
+  transport_ph_flight: "e.g. JU161",
+  transport_flight_help: "We’ll track your flight so your driver is on time.",
+  transport_label_direction: "Direction",
+  transport_dir_arrival: "Airport → Apartments",
+  transport_dir_departure: "Apartments → Airport",
+  transport_submit: "Send request on WhatsApp",
+  transport_sending: "Sending…",
+  transport_note: "We’ll confirm availability and price on WhatsApp.",
+  transport_err_name: "Please enter your full name.",
+  transport_err_phone: "Please enter your phone number.",
+  transport_err_people: "Please enter how many people are travelling.",
+  transport_err_flight: "Please enter your flight number.",
+  transport_err_toast: "Please complete the highlighted fields.",
+  transport_sent_toast: "Opening WhatsApp with your transfer request…",
+  transport_send_fail: "Couldn’t send automatically — opening WhatsApp instead.",
+  transport_success_title: "Request sent",
+  transport_success_body: "Thanks! We’ve received your transfer request and will confirm availability and price on WhatsApp shortly.",
+  transport_success_fallback: "Didn’t go through?",
+  transport_success_wa: "Open WhatsApp instead",
+  transport_success_again: "Send another request",
+  transport_msg_intro: "Hello, I would like to request private transport.",
+  transport_msg_name: "Full name:",
+  transport_msg_phone: "Phone number:",
+  transport_msg_people: "Number of people:",
+  transport_msg_flight: "Flight number:",
+  transport_msg_direction: "Direction:",
+  transport_msg_outro: "Please confirm availability and price.",
+
+  booking_eyebrow: "Book Your Stay",
+  booking_title: "Ready for your wellness escape?",
+  booking_lead: "Reserve directly through Airbnb or Booking.com, or call us if you have any questions before booking.",
+
+  contact_eyebrow: "Contact",
+  contact_title: "Questions? We’re here to help",
+  contact_lead: "Reach out directly by phone, WhatsApp or Viber — we’re happy to help before, during or after your stay.",
+  contact_call_title: "Call",
+  contact_whatsapp_title: "WhatsApp / Viber",
+  contact_whatsapp_desc: "Message us anytime",
+  contact_whatsapp_cta: "Open WhatsApp",
+  contact_instagram_title: "Instagram",
+  contact_instagram_cta: "Follow Us",
+  contact_location_title: "Location",
+  contact_location_desc: "Cevahir Sky City, Skopje",
+
+  footer_tagline: "A private Sky City apartment with complimentary Sky Wellness guest privileges in Skopje.",
+  footer_links_title: "Quick Links",
+  footer_contact_title: "Contact",
+  footer_booking_title: "Booking",
+  footer_copyright: "© 2026 Merdz Spa & Fitness Sky Apartments. All rights reserved.",
+  back_to_top: "Back to top",
+
+  lightbox_label: "Image viewer",
+  lightbox_close: "Close",
+
+  toast_booking_placeholder: "Our Booking.com page is coming soon — please book on Airbnb or contact us directly."
+},
+mk: {
+  page_title: "Merdz Spa & Fitness Sky Apartments | Скопје",
+  skip_link: "Прескокни до главната содржина",
+
+  nav_home: "Почетна",
+  nav_about: "За апартманот",
+  nav_bedrooms: "Спални",
+  nav_spa: "Спа & Фитнес",
+  nav_gallery: "Галерија",
+  nav_location: "Локација",
+  nav_contact: "Контакт",
+  nav_book: "Резервирај",
+  lang_switch_label: "Промена на јазик",
+  nav_toggle_label: "Отвори мени",
+  nav_toggle_close_label: "Затвори мени",
+
+  hero_img_alt: "Базенот на Sky Wellness со панорамски поглед кон Скопје",
+  hero_eyebrow: "Merdz Spa & Fitness Sky Apartments",
+  hero_title: "Приватен престој во Sky City со бесплатен пристап до Sky Wellness",
+  hero_lead: "Благодарение на нашата соработка со Sky Wellness, секој престој вклучува бесплатен пристап до базенот, сауната, парната бања и фитнес-центарот, како и ексклузивен 10% попуст на масажи — сè во истиот комплекс.",
+  cta_airbnb: "Резервирај на Airbnb",
+  cta_booking: "Резервирај на Booking.com",
+  cta_gallery: "Погледни галерија",
+  cta_call: "Јави се",
+  scroll_cue: "Скролај",
+
+  about_eyebrow: "За апартманот",
+  about_title: "Ваше приватно засолниште, надополнето со Sky Wellness",
+  about_p1: "Merdz Spa & Fitness Sky Apartments е приватен, самостоен апартман во Cevahir Sky City — една од најпосакуваните адреси во Скопје. За престојот да биде уште поцелосен, преку нашата соработка со Sky Wellness секој гостин добива бесплатен пристап до базенот, сауната, парната бања и фитнес-центарот, на само неколку чекори од апартманот во истиот комплекс.",
+  about_p2: "Секој детаљ е осмислен за одмор. Мек спален текстил, топло осветление и смирени, неоптоварени простории создаваат место каде можете да забавите темпо — без разлика дали сте тука за викенд бекство, подолг престој или само да се опуштите по разгледувањето на градот.",
+  about_f1_title: "Мир & Приватност",
+  about_f1_desc: "Целиот апартман е приватен — без заеднички простории, без заеднички распоред. Само тивко место за полнење енергија.",
+  about_f2_title: "Sky Wellness поволности за гости",
+  about_f2_desc: "Бесплатен wellness пристап и 10% попуст на масажи за секој гостин, овозможени преку нашата соработка со Sky Wellness.",
+  about_f3_title: "Премиум локација",
+  about_f3_desc: "Сместен во Cevahir Sky City, близу до центарот на Скопје, со обезбеден паркинг на самата локација.",
+
+  bedrooms_eyebrow: "Спални",
+  bedrooms_title: "Две приватни спални, создадени за одмор",
+  bedrooms_lead: "Секоја спална соба е осмислена за добар сон, со квалитетен спален текстил, ролетни за затемнување и контрола на температурата во целиот апартман.",
+
+  bedroom1_img1_alt: "Спална соба 1 со два единечни кревети и топла постелнина",
+  bedroom1_img2_alt: "Спална соба 1 со ролетни за затемнување и плакар",
+  bedroom1_img3_alt: "Дел за седење со телевизор во спална соба 1",
+  bedroom1_img4_alt: "Поглед од близу на постелнината и декорот во спална соба 1",
+  bedroom1_meta: "Два единечни кревети",
+  bedroom1_name: "Спална соба 1",
+  bedroom1_desc: "Спална соба 1 нуди два удобни единечни кревети — идеално за пријатели, браќа и сестри или патници кои сакаат свој простор. Ролетните за затемнување обезбедуваат спокоен сон, додека климатизацијата, греењето и телевизорот додаваат секојдневен комфор.",
+
+  slider_prev: "Претходна фотографија",
+  slider_next: "Следна фотографија",
+  slider_goto_prefix: "Оди на фотографија",
+
+  tag_ac: "Климатизација",
+  tag_linens: "Постелнина",
+  tag_storage: "Простор за облека",
+  tag_heating: "Греење",
+  tag_tv: "Телевизор",
+  tag_shades: "Ролетни за затемнување",
+  tag_hangers: "Закачалки",
+  tag_pillows: "Дополнителни перници & ќебиња",
+  tag_crib: "Кревет за бебе",
+
+  bedroom2_img1_alt: "Спална соба 2 со брачен кревет и мека светлина",
+  bedroom2_img2_alt: "Плакар и простор за чување во спална соба 2",
+  bedroom2_img3_alt: "Поглед кон прозорецот во спална соба 2",
+  bedroom2_img4_alt: "Детаљ од ноќното шкафче во спална соба 2",
+  bedroom2_img5_alt: "Агол за седење во спална соба 2",
+  bedroom2_img6_alt: "Спална соба 2 навечер со топло осветление",
+  bedroom2_meta: "Брачен кревет",
+  bedroom2_name: "Спална соба 2",
+  bedroom2_desc: "Спална соба 2 е главната спална во апартманот, изградена околу голем брачен кревет. Климатизацијата ја одржува собата комфортна во секоја сезона, а вградениот плакар го прави сместувањето лесно за подолги престои.",
+
+  spa_eyebrow: "Merdz × Sky Wellness",
+  spa_title: "Целосно wellness искуство, вклучено со престојот",
+  spa_lead: "Нашата соработка со Sky Wellness додава повеќе вредност на секоја резервација: бесплатен пристап до премиум базен, спа и фитнес содржини, плус 10% попуст на масажи — на само неколку чекори од апартманот.",
+  spa_access_kicker: "Поволност за гости преку нашата соработка",
+  spa_access_title: "Вашиот приватен престој, надополнет со Sky Wellness",
+  spa_access_desc: "Како гостин на Merdz, со престојот во приватниот апартман добивате бесплатен пристап до Sky Wellness, fitness & health клубот во рамки на Cevahir Sky City. Уживајте во базенот, сауната, парната бања и фитнес-центарот без дополнителна наплата, како и во ексклузивен 10% попуст на масажи.",
+  spa_access_link: "Запознајте го нашиот wellness партнер",
+  spa_benefits_label: "Вклучени Sky Wellness поволности за гости",
+  spa_benefit_pool: "Вклучен пристап до базен",
+  spa_benefit_spa: "Вклучени сауна и парна бања",
+  spa_benefit_gym: "Вклучен пристап до фитнес",
+  spa_benefit_massage: "10% попуст на масажи",
+  spa_free_badge: "Вклучено со секој престој",
+
+  pool_img1_alt: "Базенот на Sky Wellness со поглед кон градот",
+  pool_img2_alt: "Простор со лежалки покрај базенот во Sky Wellness",
+  pool_img3_alt: "Простор за кафе и релаксација покрај базенот во Sky Wellness",
+  pool_img4_alt: "Бар покрај базенот во Sky Wellness",
+  pool_img5_alt: "Вечерен поглед кон базенот во Sky Wellness",
+  spa_pool_title: "Базен во Sky Wellness",
+  spa_pool_desc: "Започнете го денот со пливање или одморете покрај базенот. Преку нашата соработка со Sky Wellness, пристапот е вклучен со секој престој.",
+
+  sauna_img1_alt: "Сауната во Sky Wellness во Cevahir Sky City",
+  spa_sauna_title: "Сауна и парна бања",
+  spa_sauna_desc: "Опуштете се во сауната и парната бања во Sky Wellness, со бесплатен пристап вклучен за гостите на Merdz апартманите.",
+
+  gym_img1_alt: "Фитнес-центарот Sky Wellness со кардио опрема и опрема за сила",
+  gym_img2_alt: "Фитнес опрема во Sky Wellness",
+  spa_gym_title: "Фитнес-центар Sky Wellness",
+  spa_gym_desc: "Продолжете со вашата рутина во целосно опремениот фитнес-центар Sky Wellness, практично лоциран во истиот комплекс и вклучен со вашиот престој.",
+
+  massage_img1_alt: "Студиото за масажа во Sky Wellness",
+  spa_massage_title: "Студио за масажа Sky Wellness",
+  spa_massage_desc: "Заокружете го wellness искуството со масажа во Sky Wellness. Гостите на Merdz апартманите добиваат ексклузивен попуст од 10%.",
+  spa_massage_badge: "Ексклузивен 10% попуст",
+
+  gallery_eyebrow: "Галерија",
+  gallery_title: "Поглед од близу",
+  gallery_lead: "Разгледајте фотографии по простории, или сите заедно. Кликнете на фотографија за приказ во цела големина.",
+  gallery_filters_label: "Филтрирај галерија по категорија",
+  filter_all: "Сите",
+  filter_bedroom1: "Спална 1",
+  filter_bedroom2: "Спална 2",
+  filter_pool: "Базен",
+  filter_sauna: "Сауна",
+  filter_gym: "Фитнес",
+  filter_exterior: "Надворешност",
+  filter_massage: "Масажа",
+
+  exterior_img1_alt: "Надворешен поглед на Cevahir Sky City, Скопје",
+  exterior_img2_alt: "Влез на објектот Cevahir Sky City",
+  exterior_img3_alt: "Поглед на кулите на Cevahir Sky City",
+  garage_img1_alt: "Приватен паркинг гараж во Cevahir Sky City",
+
+  location_eyebrow: "Локација",
+  location_title: "Cevahir Sky City, Скопје",
+  location_p1: "Апартманот се наоѓа во Cevahir Sky City, модерен резиденцијален комплекс близу центарот на Скопје — одлична база за разгледување на градот, со обезбеден паркинг на самата локација и тивка, резиденцијална атмосфера штом сте дома.",
+  location_address_label: "Адреса",
+  location_directions: "Насоки",
+  location_map_title: "Карта со локацијата на Merdz Spa во Скопје",
+
+  nav_transport: "Превоз",
+  transport_eyebrow: "Превоз од аеродром",
+  transport_title: "Мирно пристигнување, спокојно заминување",
+  transport_stage_alt: "Илустрација на приватен автомобил на патот меѓу Скопскиот аеродром и апартманите",
+  transport_intro: "Потребно ви е непречено пристигнување или заминување? Можеме да ви организираме опционален приватен возач кој ќе ве одведе од Скопскиот аеродром директно до апартманите, или од апартманите назад до аеродромот.",
+  transport_trust1_title: "Опционална услуга",
+  transport_trust1_desc: "Додадете ја само ако сакате — без обврска и без плаќање однапред.",
+  transport_trust2_title: "Директен превоз од аеродром",
+  transport_trust2_desc: "Приватен возач меѓу Скопскиот аеродром и апартманите — без редици за такси и без префрлања.",
+  transport_trust3_title: "Договорено преку WhatsApp",
+  transport_trust3_desc: "Испратете ги деталите и лично ќе ја потврдиме достапноста и цената.",
+  transport_form_title: "Побарајте превоз",
+  transport_form_sub: "Ќе ви одговориме на WhatsApp за да ја потврдиме достапноста и цената.",
+  transport_label_name: "Име и презиме <span class=\"req\" aria-hidden=\"true\">*</span>",
+  transport_ph_name: "пр. Марко Стојановски",
+  transport_label_phone: "Телефонски број <span class=\"req\" aria-hidden=\"true\">*</span>",
+  transport_ph_phone: "пр. +389 70 123 456",
+  transport_label_people: "Број на патници <span class=\"req\" aria-hidden=\"true\">*</span>",
+  transport_ph_people: "пр. 2",
+  transport_label_flight: "Број на лет <span class=\"req\" aria-hidden=\"true\">*</span>",
+  transport_ph_flight: "пр. JU161",
+  transport_flight_help: "Ќе го следиме вашиот лет за возачот да биде навреме.",
+  transport_label_direction: "Насока",
+  transport_dir_arrival: "Аеродром → Апартмани",
+  transport_dir_departure: "Апартмани → Аеродром",
+  transport_submit: "Испрати барање на WhatsApp",
+  transport_sending: "Се испраќа…",
+  transport_note: "Достапноста и цената ќе ги потврдиме на WhatsApp.",
+  transport_err_name: "Ве молиме внесете го вашето име и презиме.",
+  transport_err_phone: "Ве молиме внесете го вашиот телефонски број.",
+  transport_err_people: "Ве молиме внесете колку лица патуваат.",
+  transport_err_flight: "Ве молиме внесете го бројот на летот.",
+  transport_err_toast: "Ве молиме пополнете ги означените полиња.",
+  transport_sent_toast: "Се отвора WhatsApp со вашето барање за превоз…",
+  transport_send_fail: "Не успеа автоматско испраќање — се отвора WhatsApp.",
+  transport_success_title: "Барањето е испратено",
+  transport_success_body: "Ви благодариме! Го примивме вашето барање за превоз и наскоро ќе ја потврдиме достапноста и цената на WhatsApp.",
+  transport_success_fallback: "Не помина?",
+  transport_success_wa: "Отвори WhatsApp",
+  transport_success_again: "Испрати ново барање",
+  transport_msg_intro: "Здраво, би сакал/а да побарам приватен превоз.",
+  transport_msg_name: "Име и презиме:",
+  transport_msg_phone: "Телефонски број:",
+  transport_msg_people: "Број на патници:",
+  transport_msg_flight: "Број на лет:",
+  transport_msg_direction: "Насока:",
+  transport_msg_outro: "Ве молам потврдете достапност и цена.",
+
+  booking_eyebrow: "Резервирајте престој",
+  booking_title: "Подготвени за вашето wellness бекство?",
+  booking_lead: "Резервирајте директно преку Airbnb или Booking.com, или јавете се доколку имате прашања пред резервацијата.",
+
+  contact_eyebrow: "Контакт",
+  contact_title: "Имате прашања? Тука сме да помогнеме",
+  contact_lead: "Јавете се директно по телефон, WhatsApp или Viber — со задоволство ќе помогнеме пред, за време или по вашиот престој.",
+  contact_call_title: "Телефон",
+  contact_whatsapp_title: "WhatsApp / Viber",
+  contact_whatsapp_desc: "Пишете ни во секое време",
+  contact_whatsapp_cta: "Отвори WhatsApp",
+  contact_instagram_title: "Инстаграм",
+  contact_instagram_cta: "Следи нè",
+  contact_location_title: "Локација",
+  contact_location_desc: "Cevahir Sky City, Скопје",
+
+  footer_tagline: "Приватен апартман во Sky City со вклучени Sky Wellness поволности за гости.",
+  footer_links_title: "Брзи линкови",
+  footer_contact_title: "Контакт",
+  footer_booking_title: "Резервација",
+  footer_copyright: "© 2026 Merdz Spa & Fitness Sky Apartments. Сите права се задржани.",
+  back_to_top: "Кон врвот",
+
+  lightbox_label: "Преглед на слика",
+  lightbox_close: "Затвори",
+
+  toast_booking_placeholder: "Нашата Booking.com страница доаѓа наскоро — резервирајте преку Airbnb или контактирајте нас директно."
+}
+};
+
+/* ============================================
+   TOAST
+============================================ */
+var toastTimer = null;
+function showToast(message){
+  var toast = document.getElementById("toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("is-visible"); }, 4500);
+}
+
+/* ============================================
+   LANGUAGE
+============================================ */
+function refreshSliderDotLabels(){
+  var dict = I18N[document.documentElement.lang] || I18N.en;
+  document.querySelectorAll("[data-slider]").forEach(function(slider){
+    var dots = slider.querySelectorAll(".slider-dots button");
+    dots.forEach(function(dot, i){
+      dot.setAttribute("aria-label", dict.slider_goto_prefix + " " + (i + 1));
+    });
+  });
+}
+
+function applyLanguage(lang){
+  var dict = I18N[lang] || I18N.en;
+
+  document.documentElement.lang = lang;
+  document.title = dict.page_title;
+
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var key = el.getAttribute("data-i18n");
+    if (dict[key] != null) el.innerHTML = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach(function(el){
+    var key = el.getAttribute("data-i18n-alt");
+    if (dict[key] != null) el.alt = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    var key = el.getAttribute("data-i18n-ph");
+    if (dict[key] != null) el.setAttribute("placeholder", dict[key]);
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+    var key = el.getAttribute("data-i18n-aria");
+    if (dict[key] != null) el.setAttribute("aria-label", dict[key]);
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach(function(el){
+    var key = el.getAttribute("data-i18n-title");
+    if (dict[key] != null) el.setAttribute("title", dict[key]);
+  });
+
+  document.querySelectorAll(".lang-switch button").forEach(function(btn){
+    btn.classList.toggle("is-active", btn.getAttribute("data-lang") === lang);
+  });
+
+  var toggle = document.getElementById("navToggle");
+  if (toggle){
+    var isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-label", isOpen ? dict.nav_toggle_close_label : dict.nav_toggle_label);
+  }
+
+  refreshSliderDotLabels();
+
+  localStorage.setItem("merdz-lang", lang);
+}
+
+function initLanguage(){
+  var saved = localStorage.getItem("merdz-lang");
+  var lang = (saved === "mk" || saved === "en") ? saved : "en";
+  applyLanguage(lang);
+
+  document.querySelectorAll(".lang-switch button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      applyLanguage(btn.getAttribute("data-lang"));
+    });
+  });
+}
+
+/* ============================================
+   MOBILE NAV
+============================================ */
+function initMobileNav(){
+  var toggle = document.getElementById("navToggle");
+  var nav = document.getElementById("navMobile");
+  if (!toggle || !nav) return;
+
+  function closeNav(){
+    toggle.setAttribute("aria-expanded", "false");
+    nav.classList.remove("is-open");
+    document.body.style.overflow = "";
+    var dict = I18N[document.documentElement.lang] || I18N.en;
+    toggle.setAttribute("aria-label", dict.nav_toggle_label);
+  }
+
+  function openNav(){
+    toggle.setAttribute("aria-expanded", "true");
+    nav.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    var dict = I18N[document.documentElement.lang] || I18N.en;
+    toggle.setAttribute("aria-label", dict.nav_toggle_close_label);
+  }
+
+  toggle.addEventListener("click", function(){
+    if (nav.classList.contains("is-open")) closeNav(); else openNav();
+  });
+
+  nav.querySelectorAll("a").forEach(function(link){
+    link.addEventListener("click", closeNav);
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && nav.classList.contains("is-open")) closeNav();
+  });
+}
+
+/* ============================================
+   STICKY HEADER
+============================================ */
+function initStickyHeader(){
+  var header = document.getElementById("siteHeader");
+  if (!header) return;
+  function onScroll(){
+    header.classList.toggle("is-scrolled", window.scrollY > 40);
+  }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
+
+/* ============================================
+   SCROLL REVEAL
+============================================ */
+function initScrollReveal(){
+  var items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)){
+    items.forEach(function(el){ el.classList.add("is-visible"); });
+    return;
+  }
+  var observer = new IntersectionObserver(function(entries, obs){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+  items.forEach(function(el){ observer.observe(el); });
+}
+
+/* ============================================
+   SLIDERS (Bedroom 1, Bedroom 2, Pool)
+============================================ */
+function initSliders(){
+  document.querySelectorAll("[data-slider]").forEach(function(slider){
+    var track = slider.querySelector(".slider-track");
+    var slides = Array.prototype.slice.call(slider.querySelectorAll(".slider-slide"));
+    var prevBtn = slider.querySelector(".slider-prev");
+    var nextBtn = slider.querySelector(".slider-next");
+    var dotsWrap = slider.querySelector(".slider-dots");
+    var counterCurrent = slider.querySelector(".slider-counter .current");
+    var index = 0;
+
+    if (slides.length < 2){
+      if (prevBtn) prevBtn.style.display = "none";
+      if (nextBtn) nextBtn.style.display = "none";
+    }
+
+    var dict = I18N[document.documentElement.lang] || I18N.en;
+    slides.forEach(function(_, i){
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("aria-label", dict.slider_goto_prefix + " " + (i + 1));
+      if (i === 0) dot.classList.add("is-active");
+      dot.addEventListener("click", function(){ goTo(i); });
+      dotsWrap.appendChild(dot);
+    });
+    var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll("button"));
+
+    function goTo(i){
+      index = (i + slides.length) % slides.length;
+      track.style.transform = "translateX(-" + (index * 100) + "%)";
+      dots.forEach(function(dot, di){
+        dot.classList.toggle("is-active", di === index);
+      });
+      if (counterCurrent) counterCurrent.textContent = index + 1;
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", function(){ goTo(index - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function(){ goTo(index + 1); });
+
+    var startX = null;
+    track.addEventListener("pointerdown", function(e){ startX = e.clientX; });
+    track.addEventListener("pointerup", function(e){
+      if (startX === null) return;
+      var diff = e.clientX - startX;
+      if (Math.abs(diff) > 40) goTo(diff > 0 ? index - 1 : index + 1);
+      startX = null;
+    });
+  });
+}
+
+/* ============================================
+   GALLERY FILTERS
+============================================ */
+function initGalleryFilters(){
+  var filters = document.querySelectorAll(".gallery-filters button");
+  var items = document.querySelectorAll("#galleryGrid .gallery-item");
+  filters.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filters.forEach(function(b){ b.classList.remove("is-active"); });
+      btn.classList.add("is-active");
+      var filter = btn.getAttribute("data-filter");
+      items.forEach(function(item){
+        var match = filter === "all" || item.getAttribute("data-category") === filter;
+        item.classList.toggle("is-hidden", !match);
+      });
+    });
+  });
+}
+
+/* ============================================
+   LIGHTBOX (Gallery grid + Location exterior)
+============================================ */
+function initLightbox(){
+  var lightbox = document.getElementById("lightbox");
+  var imgEl = document.getElementById("lightboxImg");
+  var captionEl = document.getElementById("lightboxCaption");
+  var closeBtn = document.getElementById("lightboxClose");
+  var prevBtn = document.getElementById("lightboxPrev");
+  var nextBtn = document.getElementById("lightboxNext");
+  if (!lightbox) return;
+
+  var currentItems = [];
+  var currentIndex = 0;
+  var lastFocused = null;
+
+  function captionFor(img){
+    var dict = I18N[document.documentElement.lang] || I18N.en;
+    var key = img.getAttribute("data-i18n-alt");
+    return (key && dict[key] != null) ? dict[key] : img.alt;
+  }
+
+  function show(i){
+    currentIndex = (i + currentItems.length) % currentItems.length;
+    var img = currentItems[currentIndex].querySelector("img");
+    imgEl.src = img.currentSrc || img.src;
+    imgEl.alt = img.alt;
+    captionEl.textContent = captionFor(img);
+  }
+
+  function open(items, index, trigger){
+    if (!items.length) return;
+    currentItems = items;
+    lastFocused = trigger;
+    show(index);
+    var hasMultiple = currentItems.length > 1;
+    prevBtn.style.display = hasMultiple ? "" : "none";
+    nextBtn.style.display = hasMultiple ? "" : "none";
+    lightbox.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+
+  function close(){
+    lightbox.classList.remove("is-open");
+    document.body.style.overflow = "";
+    imgEl.src = "";
+    if (lastFocused) lastFocused.focus();
+  }
+
+  document.querySelectorAll("#galleryGrid .gallery-item").forEach(function(item){
+    item.addEventListener("click", function(){
+      var visible = Array.prototype.slice.call(document.querySelectorAll("#galleryGrid .gallery-item")).filter(function(el){
+        return !el.classList.contains("is-hidden");
+      });
+      open(visible, visible.indexOf(item), item);
+    });
+  });
+
+  var exteriorItems = Array.prototype.slice.call(document.querySelectorAll(".location-exterior button"));
+  exteriorItems.forEach(function(item, i){
+    item.addEventListener("click", function(){
+      open(exteriorItems, i, item);
+    });
+  });
+
+  closeBtn.addEventListener("click", close);
+  prevBtn.addEventListener("click", function(){ show(currentIndex - 1); });
+  nextBtn.addEventListener("click", function(){ show(currentIndex + 1); });
+
+  lightbox.addEventListener("click", function(e){
+    if (e.target === lightbox) close();
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (!lightbox.classList.contains("is-open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(currentIndex - 1);
+    else if (e.key === "ArrowRight") show(currentIndex + 1);
+  });
+}
+
+/* ============================================
+   BOOKING LINKS
+============================================ */
+function initBookingLinks(){
+  ["heroAirbnb", "bookingAirbnb", "footerAirbnb", "stickyAirbnb"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.href = AIRBNB_URL;
+  });
+
+  ["heroBooking", "bookingBooking", "footerBooking"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (BOOKING_URL){
+      el.href = BOOKING_URL;
+      el.classList.remove("is-placeholder");
+    } else {
+      el.addEventListener("click", function(e){
+        e.preventDefault();
+        var dict = I18N[document.documentElement.lang] || I18N.en;
+        showToast(dict.toast_booking_placeholder);
+      });
+    }
+  });
+}
+
+/* ============================================
+   MAPS
+============================================ */
+function initMaps(){
+  var query = encodeURIComponent(ADDRESS);
+  var searchUrl = "https://www.google.com/maps/search/?api=1&query=" + query;
+  var embedUrl = "https://www.google.com/maps?q=" + query + "&output=embed";
+
+  var mapsButton = document.getElementById("mapsButton");
+  var contactMapsButton = document.getElementById("contactMapsButton");
+  var mapsEmbed = document.getElementById("mapsEmbed");
+
+  if (mapsButton) mapsButton.href = searchUrl;
+  if (contactMapsButton) contactMapsButton.href = searchUrl;
+  if (mapsEmbed) mapsEmbed.src = embedUrl;
+}
+
+/* ============================================
+   BACK TO TOP
+============================================ */
+function initBackToTop(){
+  var btn = document.getElementById("backToTop");
+  var footerBtn = document.getElementById("footerToTop");
+
+  if (btn){
+    window.addEventListener("scroll", function(){
+      btn.classList.toggle("is-visible", window.scrollY > 480);
+    }, { passive: true });
+  }
+
+  function toTop(){ window.scrollTo({ top: 0, behavior: "smooth" }); }
+  if (btn) btn.addEventListener("click", toTop);
+  if (footerBtn) footerBtn.addEventListener("click", toTop);
+}
+
+/* ============================================
+   ACTIVE NAV HIGHLIGHTING
+============================================ */
+function initActiveNav(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-desktop a"));
+  if (!sections.length || !navLinks.length || !("IntersectionObserver" in window)) return;
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){
+        var id = entry.target.id;
+        navLinks.forEach(function(link){
+          link.classList.toggle("is-active", link.getAttribute("href") === "#" + id);
+        });
+      }
+    });
+  }, { rootMargin: "-50% 0px -50% 0px" });
+
+  sections.forEach(function(sec){ observer.observe(sec); });
+}
+
+/* ============================================
+   TRANSPORT (route scene + WhatsApp form)
+============================================ */
+function initTransport(){
+  var stage = document.getElementById("transportStage");
+  var form = document.getElementById("transportForm");
+
+  /* --- Stage: entrance + subtle pointer parallax --- */
+  if (stage){
+    if ("IntersectionObserver" in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting){
+            stage.classList.add("is-inview");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      io.observe(stage);
+    } else {
+      stage.classList.add("is-inview");
+    }
+
+    var canHover = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (canHover && !reduceMotion){
+      var raf = null;
+      stage.addEventListener("pointermove", function(e){
+        var r = stage.getBoundingClientRect();
+        var mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        var my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function(){
+          stage.style.setProperty("--mx", mx.toFixed(3));
+          stage.style.setProperty("--my", my.toFixed(3));
+        });
+      });
+      stage.addEventListener("pointerleave", function(){
+        stage.style.setProperty("--mx", "0");
+        stage.style.setProperty("--my", "0");
+      });
+    }
+  }
+
+  if (!form) return;
+
+  var nameEl = document.getElementById("t-name");
+  var phoneEl = document.getElementById("t-phone");
+  var peopleEl = document.getElementById("t-people");
+  var flightEl = document.getElementById("t-flight");
+  var SKEY = "merdz-transport";
+
+  /* --- Restore + persist form state --- */
+  try {
+    var saved = JSON.parse(localStorage.getItem(SKEY) || "{}");
+    if (saved.name) nameEl.value = saved.name;
+    if (saved.phone) phoneEl.value = saved.phone;
+    if (saved.people) peopleEl.value = saved.people;
+    if (saved.flight) flightEl.value = saved.flight;
+    if (saved.direction){
+      var savedRadio = form.querySelector('input[name="direction"][value="' + saved.direction + '"]');
+      if (savedRadio) savedRadio.checked = true;
+    }
+  } catch (err) {}
+
+  function persist(){
+    try {
+      var dir = form.querySelector('input[name="direction"]:checked');
+      localStorage.setItem(SKEY, JSON.stringify({
+        name: nameEl.value,
+        phone: phoneEl.value,
+        people: peopleEl.value,
+        flight: flightEl.value,
+        direction: dir ? dir.value : ""
+      }));
+    } catch (err) {}
+  }
+  form.addEventListener("input", persist);
+  form.addEventListener("change", persist);
+
+  /* --- Validation helpers --- */
+  function setError(field, msgKey){
+    var dict = I18N[document.documentElement.lang] || I18N.en;
+    var wrap = field.closest(".t-field");
+    var err = wrap ? wrap.querySelector(".t-error") : null;
+    if (msgKey){
+      field.setAttribute("aria-invalid", "true");
+      if (err){ err.textContent = dict[msgKey]; err.classList.add("is-shown"); }
+    } else {
+      field.removeAttribute("aria-invalid");
+      if (err){ err.textContent = ""; err.classList.remove("is-shown"); }
+    }
+  }
+
+  [nameEl, phoneEl, peopleEl, flightEl].forEach(function(el){
+    el.addEventListener("input", function(){ setError(el, null); });
+  });
+
+  /* --- Send helpers + on-site success panel --- */
+  var submitBtn = document.getElementById("transportSubmit");
+  var submitLabel = submitBtn ? submitBtn.querySelector(".t-submit-label") : null;
+  var successPanel = document.getElementById("transportSuccess");
+  var waFallback = document.getElementById("transportWaFallback");
+  var againBtn = document.getElementById("transportAgain");
+
+  function setLoading(on){
+    if (!submitBtn) return;
+    submitBtn.classList.toggle("is-loading", on);
+    submitBtn.disabled = on;
+    var dict = I18N[document.documentElement.lang] || I18N.en;
+    if (submitLabel) submitLabel.textContent = on ? dict.transport_sending : dict.transport_submit;
+  }
+
+  function showSuccess(waUrl){
+    if (waFallback) waFallback.href = waUrl;
+    if (!successPanel) return;
+    form.hidden = true;
+    successPanel.hidden = false;
+    successPanel.setAttribute("tabindex", "-1");
+    try { successPanel.focus(); } catch (err) {}
+  }
+
+  if (againBtn){
+    againBtn.addEventListener("click", function(){
+      if (successPanel) successPanel.hidden = true;
+      form.hidden = false;
+      nameEl.focus();
+    });
+  }
+
+  /* --- Submit --- */
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var dict = I18N[document.documentElement.lang] || I18N.en;
+    var ok = true, firstInvalid = null;
+
+    if (!nameEl.value.trim()){ setError(nameEl, "transport_err_name"); ok = false; firstInvalid = firstInvalid || nameEl; }
+    else setError(nameEl, null);
+
+    if (!phoneEl.value.trim()){ setError(phoneEl, "transport_err_phone"); ok = false; firstInvalid = firstInvalid || phoneEl; }
+    else setError(phoneEl, null);
+
+    var peopleVal = parseInt(peopleEl.value, 10);
+    if (!peopleEl.value.trim() || isNaN(peopleVal) || peopleVal < 1){ setError(peopleEl, "transport_err_people"); ok = false; firstInvalid = firstInvalid || peopleEl; }
+    else setError(peopleEl, null);
+
+    if (!flightEl.value.trim()){ setError(flightEl, "transport_err_flight"); ok = false; firstInvalid = firstInvalid || flightEl; }
+    else setError(flightEl, null);
+
+    var dirEl = form.querySelector('input[name="direction"]:checked');
+    if (!dirEl){ ok = false; }
+
+    if (!ok){
+      if (firstInvalid) firstInvalid.focus();
+      showToast(dict.transport_err_toast);
+      return;
+    }
+
+    var dirLabel = dirEl.value === "departure" ? dict.transport_dir_departure : dict.transport_dir_arrival;
+    var msg = dict.transport_msg_intro + "\n\n"
+      + dict.transport_msg_name + " " + nameEl.value.trim() + "\n"
+      + dict.transport_msg_phone + " " + phoneEl.value.trim() + "\n"
+      + dict.transport_msg_people + " " + peopleVal + "\n"
+      + dict.transport_msg_flight + " " + flightEl.value.trim() + "\n"
+      + dict.transport_msg_direction + " " + dirLabel + "\n\n"
+      + dict.transport_msg_outro;
+
+    var waUrl = "https://wa.me/" + TRANSPORT_WHATSAPP + "?text=" + encodeURIComponent(msg);
+
+    /* No relay key configured → open WhatsApp pre-filled (one tap to send). */
+    if (!CALLMEBOT_APIKEY){
+      window.open(waUrl, "_blank", "noopener");
+      showToast(dict.transport_sent_toast);
+      return;
+    }
+
+    /* Relay configured → deliver into WhatsApp without leaving the site. */
+    var api = "https://api.callmebot.com/whatsapp.php?phone=" + encodeURIComponent(TRANSPORT_WHATSAPP)
+      + "&apikey=" + encodeURIComponent(CALLMEBOT_APIKEY)
+      + "&text=" + encodeURIComponent(msg);
+
+    setLoading(true);
+    fetch(api, { mode: "no-cors", cache: "no-store" })
+      .then(function(){
+        showSuccess(waUrl);
+      })
+      .catch(function(){
+        /* Relay unreachable → graceful fallback to opening WhatsApp. */
+        showToast(dict.transport_send_fail);
+        window.open(waUrl, "_blank", "noopener");
+      })
+      .then(function(){
+        setLoading(false);
+      });
+  });
+}
+
+/* ============================================
+   INIT
+============================================ */
+document.addEventListener("DOMContentLoaded", function(){
+  initLanguage();
+  initMobileNav();
+  initStickyHeader();
+  initScrollReveal();
+  initSliders();
+  initGalleryFilters();
+  initLightbox();
+  initBookingLinks();
+  initMaps();
+  initBackToTop();
+  initActiveNav();
+  initTransport();
+});
+
+})();
+</script>
+<script src="assets/booking.js" defer></script>
+</body>
+</html>

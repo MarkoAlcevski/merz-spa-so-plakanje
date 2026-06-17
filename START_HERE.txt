@@ -1,0 +1,16 @@
+MERDZ BOOKING SYSTEM — START HERE
+
+1. Replace the website files in the existing GitHub repository with this complete package.
+   Commit and push. Netlify will redeploy automatically.
+
+2. Test the website booking section. Both PayPal and NLB work in clearly marked TEST MODE before real merchant credentials are added.
+
+3. Open /admin.html on the deployed domain.
+   Temporary demo password: merdz-demo-admin
+
+4. Immediately add a real ADMIN_PASSWORD and ADMIN_JWT_SECRET in Netlify environment variables.
+
+5. The current placeholder price is 80 EUR per night + 20 EUR cleaning fee.
+   Change it from the admin dashboard.
+
+6. For real payments, follow BOOKING_SETUP.md and add PayPal credentials plus the merchant data supplied by NLB Banka.
